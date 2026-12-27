@@ -116,8 +116,11 @@ Add cleanly alongside existing endpoints (no breaking changes to M1):
 
 ---
 
-## Open Decisions to Confirm Before Coding
-1. **Tech choice:** Proceed with **React Native (Expo Dev Build)** inside `apps/mobile/` (reuses `@youthcraft/core`), or do you prefer native **Kotlin / Jetpack Compose**?
-2. **Initial metric scope:** Start with **Tier 1 only** (Steps, Exercise, Sleep, HR/Resting HR, HRV, Weight/Height) or include **Blood Pressure & VO2max** right away?
-3. **Mission auto-fill:** Should synced watch data automatically log **Missions** check-ins (`AT-Q011-02`, `AT-Q035-02`, `AT-Q002-01`), or only populate observations on the Scorecard first?
-4. **Distribution:** Test locally via **USB APK / EAS Internal Build**, or prepare for **Google Play Internal Testing** (requires Play Health Connect declaration)?
+## Confirmed Decisions (Locked In)
+1. **Tech stack:** **React Native (Expo Dev Build)** inside `apps/mobile/` (reuses `@youthcraft/core`). Fall back to native **Kotlin / Jetpack Compose** only if a Health Connect requirement cannot be met cleanly via Expo.
+2. **Metric scope:** Include **all possible Tier 1 + Tier 2 Health Connect metrics**, gracefully detecting and skipping record types unavailable on the user's specific phone or watch.
+3. **Mission auto-fill & Scorecard:** **Support both** — feed synced data into Scorecard observations *and* matching Mission check-ins — paired with a **Settings & Synced Data** screen (on mobile and web) where users can:
+   - Enable/disable individual metric groups and auto-fill per source.
+   - **View** all synced watch/phone observations (showing origin app, timestamp, and unit).
+   - **Edit** synced values via immutable corrections (`POST /api/v1/observations/{id}/correction`), preserving raw source records.
+4. **Distribution:** **APK first** (local Gradle / EAS internal APK for direct sideloading before Play Store submission).
