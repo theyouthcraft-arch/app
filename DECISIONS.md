@@ -51,7 +51,12 @@
    - Append-only `consent_records` table tracking explicit user consent (and optional LLM fallback consent).
    - Seed personas marked `is_seed_persona = true` so reviewers can explore the dashboard immediately without uploading PDFs.
 
-6. **Git conventions**
+6. **UI Branding & Product Reference**
+   - Reference site: **https://theyouthcraft-arch.github.io/yc/** (*"Craft a Younger You. Gain Life Days."*)
+   - Brand tokens: cream `#fbfaf5`, ink `#17332d`, muted `#5b706a`, green `#176b55` / dark `#104c3e`, mint `#e8f5ee`, lime `#d9f36a`, border `#dce8e1`, forest gradient score card `linear-gradient(140deg,#174f40,#1e8063)`.
+   - **Strict UI Rule:** Never mention **Lean / Lean 4**, **Python Reference**, or internal verification/engine implementation details anywhere in the user-facing UI. Those are strictly for internal development, testing, and audit APIs.
+
+7. **Git conventions**
    - Atomic commits on `main` capturing each logical piece of work.
    - `References/`, `backend/data/`, `backend/.venv/`, `node_modules/`, `core-lean/.lake/` are all gitignored.
 

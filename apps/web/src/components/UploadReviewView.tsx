@@ -418,8 +418,8 @@ export function UploadReviewView({ initialReportId, onScoreReady }: UploadReview
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-3">
-              <p className="text-[11px] text-slate-500">
-                Approved rows become immutable observations fed into the Lean 4 scoring engine.
+              <p className="text-[11px] text-yc-muted">
+                Approved rows are saved to your health history and used to compute your Youth Score.
               </p>
               <button
                 type="button"

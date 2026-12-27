@@ -58,8 +58,8 @@ export function ManualEntryView({ onSaved }: ManualEntryViewProps) {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
         <h2 className="text-base font-semibold text-slate-900 mb-1">Add Biomarker Manually</h2>
-        <p className="text-xs text-slate-500 mb-4">
-          Units are converted deterministically using the UCUM table in the Lean 4 core.
+        <p className="text-xs text-yc-muted mb-4">
+          Units are automatically standardized before updating your Youth Score.
         </p>
         {error && <div className="mb-3 rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-800">{error}</div>}
         {success && (

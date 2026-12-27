@@ -127,71 +127,68 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
 
       {/* Main RFC Figure 2 layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left: Youth Score Card */}
-        <div className="lg:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
+        {/* Left: Youth Score Card (YouthCraft forest gradient + lime accent) */}
+        <div
+          className="lg:col-span-4 rounded-3xl shadow-lg p-6 text-white"
+          style={{ background: "linear-gradient(140deg, #174f40, #1e8063)" }}
+        >
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/75">
               Your Youth Score
             </h2>
-            <span
-              className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full ${
-                data.engine === "lean4"
-                  ? "bg-brand-50 text-brand-800 border border-brand-200"
-                  : "bg-amber-50 text-amber-800 border border-amber-200"
-              }`}
-              title={`Engine: ${data.engine} v${data.engine_version} • Catalog ${data.catalog_version}`}
-            >
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-yc-lime">
               <ShieldCheck className="w-3 h-3" />
-              {data.engine === "lean4" ? "Lean 4 Verified" : "Python Reference"}
+              Verified Labs
             </span>
           </div>
 
           <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-5xl font-bold tabular-nums text-brand-700 tracking-tight">
+            <span className="text-6xl font-bold tabular-nums tracking-tight leading-none">
               {data.youth_score !== null ? data.youth_score : "—"}
             </span>
-            <span className="text-lg text-slate-400 font-medium">/ 100</span>
+            <span className="text-lg text-white/70 font-medium">/ 100</span>
           </div>
 
+          {data.youth_score !== null && (
+            <div className="mt-4 h-2 rounded-full bg-white/20 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-yc-lime transition-all"
+                style={{ width: `${Math.max(4, Math.min(100, data.youth_score))}%` }}
+              />
+            </div>
+          )}
+
           {data.domains.length > 0 ? (
-            <div className="mt-5 space-y-3">
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
               {data.domains.map((d) => (
-                <div key={d.domain}>
-                  <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="font-medium text-slate-700">
-                      {d.domain_name} <span className="text-slate-400">({d.count})</span>
-                    </span>
-                    <span className="font-semibold tabular-nums text-slate-900">{d.score}</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all ${
-                        d.score >= 85 ? "bg-emerald-500" : d.score >= 65 ? "bg-amber-500" : "bg-rose-500"
-                      }`}
-                      style={{ width: `${Math.max(4, Math.min(100, d.score))}%` }}
-                    />
-                  </div>
+                <div key={d.domain} className="rounded-2xl bg-white/10 px-3 py-2.5 border border-white/10">
+                  <small className="block text-[11px] text-white/75">
+                    {d.domain_name} ({d.count})
+                  </small>
+                  <strong className="block mt-0.5 text-lg tabular-nums font-bold text-white">
+                    {d.score}
+                  </strong>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="mt-4 text-sm text-slate-500">
-              No verified labs yet. Upload a PDF blood report or add values manually to compute your score.
+            <p className="mt-4 text-sm text-white/80">
+              No verified labs yet. Upload a PDF blood report or add values manually to see your score.
             </p>
           )}
 
-          <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col gap-2 text-xs text-slate-600">
+          <div className="mt-6 pt-4 border-t border-white/15 flex flex-col gap-2 text-xs text-white/80">
             <div className="flex items-center justify-between">
               <span>Based on {data.verified_lab_count} verified labs</span>
-              <span className="text-slate-400">{data.excluded.length} excluded</span>
+              <span className="text-white/60">{data.excluded.length} excluded</span>
             </div>
             <button
               type="button"
               onClick={() => setShowProvenance(true)}
-              className="text-brand-700 hover:text-brand-800 font-medium text-left inline-flex items-center gap-1"
+              className="text-yc-lime hover:text-white font-semibold text-left inline-flex items-center gap-1 transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              View Provenance &amp; Engine Audit
+              View Provenance &amp; Raw Reports
             </button>
           </div>
         </div>
@@ -380,29 +377,23 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[85vh] overflow-auto p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-slate-900">Score Provenance &amp; Engine Audit</h3>
+              <h3 className="font-semibold text-yc-ink">Score Provenance &amp; Report Sources</h3>
               <button type="button" onClick={() => setShowProvenance(false)} className="text-slate-400 hover:text-slate-600">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <dl className="grid grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-4 border border-slate-200 mb-4">
+            <dl className="grid grid-cols-2 gap-3 text-xs bg-yc-mint/60 rounded-xl p-4 border border-yc-line mb-4">
               <div>
-                <dt className="text-slate-500">Score Run ID</dt>
-                <dd className="font-mono text-slate-900 truncate">{data.score_run_id}</dd>
+                <dt className="text-yc-muted">Score Reference ID</dt>
+                <dd className="font-mono text-yc-ink truncate">{data.score_run_id}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Scoring Engine</dt>
-                <dd className="font-medium text-slate-900">
-                  {data.engine} v{data.engine_version}
-                </dd>
+                <dt className="text-yc-muted">Biomarker Catalog</dt>
+                <dd className="font-medium text-yc-ink">{data.catalog_version}</dd>
               </div>
-              <div>
-                <dt className="text-slate-500">Catalog Version</dt>
-                <dd className="font-medium text-slate-900">{data.catalog_version}</dd>
-              </div>
-              <div>
-                <dt className="text-slate-500">Computed At</dt>
-                <dd className="text-slate-900">{new Date(data.as_of).toLocaleString()}</dd>
+              <div className="col-span-2">
+                <dt className="text-yc-muted">Updated At</dt>
+                <dd className="text-yc-ink">{new Date(data.as_of).toLocaleString()}</dd>
               </div>
             </dl>
             <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">

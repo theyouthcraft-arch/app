@@ -67,15 +67,21 @@ export function AuthView({ onAuthed }: AuthViewProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-50 via-white to-slate-100 flex items-center justify-center p-4">
+    <div
+      className="min-h-screen flex items-center justify-center p-4"
+      style={{
+        background:
+          "radial-gradient(circle at 82% 20%, rgba(217,243,106,.30), transparent 27%), linear-gradient(135deg,#eff8f1 0%,#fbfaf5 62%,#e8f5ee 100%)",
+      }}
+    >
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-700 text-white font-bold text-xl shadow-sm mb-3">
             Y
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">YouthCraft</h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Formally verified blood-report insights &amp; deterministic Youth Score
+          <h1 className="text-3xl font-bold text-yc-ink tracking-tight">YouthCraft</h1>
+          <p className="text-sm text-yc-muted mt-1">
+            Craft a Younger You. Gain Life Days.
           </p>
         </div>
 

@@ -75,8 +75,8 @@ export default function App() {
     .toUpperCase();
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div className="min-h-screen bg-yc-cream text-yc-ink">
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-yc-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <button
