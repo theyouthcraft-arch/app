@@ -85,7 +85,8 @@
 - **Thyrocare technology column leak:** Trailing `PHOTOMETRY`/`CALCULATED` lowered match confidence from 95 → 72. Fixed with `_strip_trailing_tech()` in `backend/app/parser/lab_pdf.py` and widened lab-name detection to 40k chars (catching Tata 1mg Smart Reports).
 
 ### Next Steps (Milestone 2)
-- Android companion sync app plan (decisions locked: React Native/Expo dev build, Tier 1+2 metrics gracefully gated by device availability, Scorecard + Mission auto-fill with Settings & view/edit synced data screen, APK-first distribution): see [docs/plans/android-sync-plan.md](docs/plans/android-sync-plan.md).
+- Android companion sync app built in `apps/mobile/` (React Native/Expo dev build, Tier 1+2 Health Connect metrics gracefully gated, Scorecard + Mission auto-fill, Settings + view/edit synced data on both mobile and web, APK-first via EAS Build). See [docs/plans/android-sync-plan.md](docs/plans/android-sync-plan.md).
+- Next: generate first APK via `cd apps/mobile && eas build -p android --profile preview` (note: local JDK/Android SDK not installed on this laptop), add Android WorkManager background sync & `getChangesToken` incremental deltas, and add source precedence rules when both phone and watch report overlapping metrics.
 - Cloud wearable OAuth2 adapters (`POST /api/v1/connections/{provider}/authorize`, `/sync`, `DELETE /connections/{id}` — currently returning `501` stubs in `backend/app/routers/core.py`).
 - Metric-level source precedence rules in `core-lean/`.
 - Expand from Phase 0 (12 Quick Screen questions, 51 missions) to full 200-question baseline when the full question bank JSON is added.
