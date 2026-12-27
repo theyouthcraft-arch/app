@@ -80,21 +80,28 @@ SKIP_LINE_RE = re.compile(
     re.I,
 )
 
+# Matches a unit token including scientific-notation blood-count units like
+# `10^3/uL`, `10*6/uL`, `X 10³ / µL`, `x10^9/L`, `mg/dL`, `u[IU]/mL`, `%`.
+_UNIT_PAT = (
+    r"(?:[xX×]\s*)?10(?:\s*[\^*]\s*[0-9]+|[³⁶⁹¹²]+)\s*/\s*[A-Za-zµμ]+"
+    r"|[A-Za-zµμ%][A-Za-z0-9µμ³²^/*.\-{}_]*"
+)
+
 # Matches: <name>  <optional technology>  <value>  <optional unit>  <optional rest>
 ROW_MULTI_COL_RE = re.compile(
     r"^\s*([A-Za-z][A-Za-z0-9 ,()\-/.:+%]{1,65}?)\s{2,}"
     r"(?:([A-Za-z][A-Za-z0-9 .\-/()]{2,28})\s{2,})?"
     r"([<>]?)\s*(\d+(?:\.\d+)?)"
-    r"(?:\s+([A-Za-zµμ%][A-Za-z0-9µμ³²^/*.\-{}_]*))?"
-    r"(?:\s{2,}(.*))?$"
+    rf"(?:\s+({_UNIT_PAT}))?"
+    r"(?:\s+(.*))?$"
 )
 
 # Matches compact Tata 1mg style: <name>  <value> <unit>  <ref>
 ROW_INLINE_UNIT_RE = re.compile(
     r"^\s*([A-Za-z][A-Za-z0-9 ,()\-/.:+%]{1,60}?)\s{2,}"
     r"([<>]?\d+(?:\.\d+)?)\s+"
-    r"([A-Za-zµμ%][A-Za-z0-9µμ³²^/*.\-{}_]*)"
-    r"(?:\s{2,}(.*))?$"
+    rf"({_UNIT_PAT})"
+    r"(?:\s+(.*))?$"
 )
 
 # Continuation line for tests like HbA1c where the value is on the line after the name.

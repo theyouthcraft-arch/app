@@ -253,3 +253,21 @@ def test_journey_quick_screen_missions_and_done_dusted(client: TestClient):
     )
     assert rs.status_code == 200
     assert rs.json()["scorecard"]["done_count"] == 0
+
+
+def test_blood_count_unit_parsing():
+    from app.parser.lab_pdf import _try_parse_line
+    from app.parser.units import canonicalize_unit
+
+    cases = [
+        ("Total Leucocyte Count (TLC)   7.2            10^3/uL     4.0-10.0", "7.2", "10*3/uL"),
+        ("TOTAL LEUCOCYTES COUNT (WBC)   6.46   X 10³ / µL   4.0 - 10.0", "6.46", "10*3/uL"),
+        ("TOTAL RBC                      5.46   X 10^6/µL    4.5-5.5", "5.46", "10*6/uL"),
+        ("Platelet Count                 240    10^3/uL      150-410", "240", "10*3/uL"),
+    ]
+    for line, exp_val, exp_unit in cases:
+        parsed = _try_parse_line(line)
+        assert parsed is not None, f"Failed to parse: {line}"
+        _, val, raw_unit, _ = parsed
+        assert val == exp_val
+        assert canonicalize_unit(raw_unit) == exp_unit, f"{line} -> {raw_unit!r}"

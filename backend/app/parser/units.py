@@ -71,6 +71,7 @@ UNIT_ALIASES: dict[str, str] = {
     "lakhs/cumm": "10*5/uL",
     "lakh/cumm": "10*5/uL",
     "lakhs/ul": "10*5/uL",
+    "ml/min/1.73": "mL/min/{1.73_m2}",
     "ml/min/1.73m2": "mL/min/{1.73_m2}",
     "ml/min/1.73m²": "mL/min/{1.73_m2}",
     "ml/min/{1.73_m2}": "mL/min/{1.73_m2}",

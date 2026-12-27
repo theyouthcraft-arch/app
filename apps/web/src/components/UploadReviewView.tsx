@@ -375,8 +375,11 @@ export function UploadReviewView({ initialReportId, onScoreReady }: UploadReview
                               disabled={isRejected}
                               value={row.unit}
                               onChange={(e) => updateRow(row.localId, { unit: e.target.value })}
-                              className="w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-xs"
+                              className={`w-full rounded-md border bg-white px-2 py-1 text-xs ${
+                                !row.unit && !isRejected ? "border-amber-400 text-amber-800" : "border-slate-300"
+                              }`}
                             >
+                              <option value="">Unit…</option>
                               {!units.includes(row.unit) && row.unit && <option value={row.unit}>{row.unit}</option>}
                               {units.map((u) => (
                                 <option key={u} value={u}>
