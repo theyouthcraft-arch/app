@@ -31,7 +31,7 @@ class GoogleLoginRequest(BaseModel):
 
 
 class DemoLoginRequest(BaseModel):
-    persona: str = Field(default="neil", pattern="^(neil|ananya)$")
+    persona: str = Field(default="arjun", pattern="^(arjun|ananya)$")
 
 
 class ProfileUpdateRequest(BaseModel):

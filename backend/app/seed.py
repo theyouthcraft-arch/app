@@ -14,7 +14,7 @@ from app.security import hash_password
 
 PERSONAS = [
     {
-        "key": "neil",
+        "key": "arjun",
         "email": "demo-optimal@youthcraft.local",
         "display_name": "Arjun Mehta (Demo)",
         "sex": "male",

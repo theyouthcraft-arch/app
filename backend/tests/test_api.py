@@ -64,7 +64,7 @@ def test_signup_requires_consent(client: TestClient):
 
 
 def test_demo_personas_and_critical_banner(client: TestClient):
-    r = client.post("/api/v1/auth/demo", json={"persona": "neil"})
+    r = client.post("/api/v1/auth/demo", json={"persona": "arjun"})
     assert r.status_code == 200
     tok = r.json()["access_token"]
     score = client.get("/api/v1/score/current", headers={"Authorization": f"Bearer {tok}"}).json()

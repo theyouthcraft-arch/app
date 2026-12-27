@@ -228,7 +228,7 @@ export function AuthView({ onAuthed }: AuthViewProps) {
               <button
                 type="button"
                 disabled={busy}
-                onClick={() => loginDemo("neil")}
+                onClick={() => loginDemo("arjun")}
                 className="flex items-center justify-between w-full px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/60 transition text-left"
               >
                 <span className="flex items-center gap-2 text-sm font-medium text-slate-800">
