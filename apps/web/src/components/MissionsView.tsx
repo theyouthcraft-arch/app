@@ -18,6 +18,7 @@ export function MissionsView() {
   const [catFilter, setCatFilter] = useState("");
   const [numInputs, setNumInputs] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const q = useQuery({
     queryKey: ["missions"],
@@ -25,22 +26,30 @@ export function MissionsView() {
   });
 
   async function checkin(actionId: string, value: number | string) {
+    setError(null);
     setBusyId(actionId);
     try {
-      await api.checkinMission(actionId, value);
+      const res = await api.checkinMission(actionId, value);
+      qc.setQueryData(["journey-scorecard"], res.scorecard);
       await qc.invalidateQueries({ queryKey: ["missions"] });
       await qc.invalidateQueries({ queryKey: ["journey-scorecard"] });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save check-in. Please try again.");
     } finally {
       setBusyId(null);
     }
   }
 
   async function changeState(actionId: string, state: "claimed" | "skipped") {
+    setError(null);
     setBusyId(actionId);
     try {
-      await api.setMissionState(actionId, state);
+      const res = await api.setMissionState(actionId, state);
+      qc.setQueryData(["journey-scorecard"], res.scorecard);
       await qc.invalidateQueries({ queryKey: ["missions"] });
       await qc.invalidateQueries({ queryKey: ["journey-scorecard"] });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update mission. Please try again.");
     } finally {
       setBusyId(null);
     }
@@ -96,6 +105,12 @@ export function MissionsView() {
           </div>
         </div>
       </div>
+
+      {error && (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          {error}
+        </div>
+      )}
 
       {/* Filters */}
       <div className="bg-white border border-yc-line rounded-2xl p-4 flex flex-wrap items-center gap-3">

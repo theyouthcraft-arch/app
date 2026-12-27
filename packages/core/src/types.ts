@@ -196,6 +196,8 @@ export interface JourneyScorecard {
   active_missions: number;
   done_count: number;
   skipped_count: number;
+  total_checkins?: number;
+  positive_checkins?: number;
   qs_answered_ids: string[];
 }
 

@@ -156,7 +156,7 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
                 onClick={() => onNavigate("missions")}
                 className="px-3 py-1.5 rounded-full text-xs font-semibold border border-yc-line hover:border-brand-400 text-yc-ink"
               >
-                2. Missions ({jc.active_missions})
+                2. Missions ({jc.total_checkins ?? 0} check-ins)
               </button>
               <button
                 type="button"
@@ -209,7 +209,7 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
         >
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-white/75">
-              Your Youth Score
+              Lab Youth Score
             </h2>
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-yc-lime">
               <ShieldCheck className="w-3 h-3" />

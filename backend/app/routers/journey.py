@@ -151,6 +151,10 @@ def _build_scorecard(db: Session, user_id: str) -> dict[str, Any]:
     done_count = sum(1 for s in states.values() if s.state == "claimed")
     skipped_count = sum(1 for s in states.values() if s.state == "skipped")
 
+    checkins = db.scalars(select(MissionCheckin).where(MissionCheckin.user_id == user_id)).all()
+    total_checkins = len(checkins)
+    positive_checkins = sum(1 for c in checkins if c.rating in ("Excellent", "Good"))
+
     committed_qids = {qid for qid, a in answers.items() if a.committed}
     scope_rows = [r for r in ms_data["rows"] if (not committed_qids or r["q"] in committed_qids)]
     still_to_claim = 0.0
@@ -174,6 +178,8 @@ def _build_scorecard(db: Session, user_id: str) -> dict[str, Any]:
         "active_missions": active_count,
         "done_count": done_count,
         "skipped_count": skipped_count,
+        "total_checkins": total_checkins,
+        "positive_checkins": positive_checkins,
         "qs_answered_ids": [qid for qid, a in answers.items() if a.option_index is not None and qid in qs_by_id],
     }
 

@@ -11,6 +11,7 @@ export function QuickScreenView({ onOpenMissions }: QuickScreenViewProps) {
   const qc = useQueryClient();
   const [catFilter, setCatFilter] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const q = useQuery({
     queryKey: ["quick-screen"],
@@ -18,12 +19,16 @@ export function QuickScreenView({ onOpenMissions }: QuickScreenViewProps) {
   });
 
   async function saveAnswer(question_id: string, option_index?: number, committed?: boolean) {
+    setError(null);
     setSavingId(question_id);
     try {
-      await api.answerQuickScreen({ question_id, option_index, committed });
+      const res = await api.answerQuickScreen({ question_id, option_index, committed });
+      qc.setQueryData(["journey-scorecard"], res.scorecard);
       await qc.invalidateQueries({ queryKey: ["quick-screen"] });
       await qc.invalidateQueries({ queryKey: ["missions"] });
       await qc.invalidateQueries({ queryKey: ["journey-scorecard"] });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save your answer. Please try again.");
     } finally {
       setSavingId(null);
     }
@@ -73,6 +78,12 @@ export function QuickScreenView({ onOpenMissions }: QuickScreenViewProps) {
           </div>
         </div>
       </div>
+
+      {error && (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          {error}
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 flex-wrap">
