@@ -1,0 +1,13 @@
+{
+  "name": "youthcraft-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @youthcraft/web run dev",
+    "build": "npm --workspace @youthcraft/core run build && npm --workspace @youthcraft/web run build",
+    "typecheck": "npm --workspace @youthcraft/core run typecheck && npm --workspace @youthcraft/web run typecheck"
+  }
+}
