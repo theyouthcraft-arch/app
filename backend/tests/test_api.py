@@ -1,0 +1,203 @@
+"""End-to-end API & scoring tests for YouthCraft Milestone 1."""
+
+from __future__ import annotations
+
+import os
+import tempfile
+import time
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+# Use an isolated temporary database & blob dir for tests.
+_tmp = tempfile.TemporaryDirectory()
+os.environ["YC_DATA_DIR"] = _tmp.name
+os.environ["YC_RUN_WORKER_IN_PROCESS"] = "false"
+
+from app.config import get_settings  # noqa: E402
+from app.main import app  # noqa: E402
+from app.worker import run_once  # noqa: E402
+
+get_settings.cache_clear()
+
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(app) as c:
+        yield c
+
+
+def _signup(client: TestClient, email: str, password: str = "StrongPass123!") -> str:
+    r = client.post(
+        "/api/v1/auth/signup",
+        json={
+            "email": email,
+            "password": password,
+            "display_name": "Test User",
+            "consent_health_data": True,
+            "sex": "male",
+            "timezone": "Asia/Kolkata",
+        },
+    )
+    assert r.status_code == 201, r.text
+    return r.json()["access_token"]
+
+
+def test_healthz(client: TestClient):
+    r = client.get("/healthz")
+    assert r.status_code == 200
+    assert r.json()["ok"] is True
+    assert r.json()["lean_core_available"] is True
+
+
+def test_signup_requires_consent(client: TestClient):
+    r = client.post(
+        "/api/v1/auth/signup",
+        json={
+            "email": "noconsent@example.com",
+            "password": "StrongPass123!",
+            "consent_health_data": False,
+        },
+    )
+    assert r.status_code == 400
+
+
+def test_demo_personas_and_critical_banner(client: TestClient):
+    r = client.post("/api/v1/auth/demo", json={"persona": "neil"})
+    assert r.status_code == 200
+    tok = r.json()["access_token"]
+    score = client.get("/api/v1/score/current", headers={"Authorization": f"Bearer {tok}"}).json()
+    assert score["engine"] == "lean4"
+    assert score["youth_score"] is not None
+    assert score["verified_lab_count"] == 12
+    assert score["safety_flags"] == []
+
+    r2 = client.post("/api/v1/auth/demo", json={"persona": "ananya"})
+    assert r2.status_code == 200
+    tok2 = r2.json()["access_token"]
+    score2 = client.get("/api/v1/score/current", headers={"Authorization": f"Bearer {tok2}"}).json()
+    assert score2["engine"] == "lean4"
+    flagged_metrics = {f["metric_id"] for f in score2["safety_flags"]}
+    assert "hemoglobin" in flagged_metrics
+    assert "potassium" in flagged_metrics
+
+
+def test_manual_entry_unit_conversion_and_immutable_correction(client: TestClient):
+    tok = _signup(client, "manual@example.com")
+    headers = {"Authorization": f"Bearer {tok}"}
+
+    # 5.0 mmol/L glucose -> 90.08 mg/dL (optimal/suboptimal boundary)
+    r = client.post(
+        "/api/v1/observations",
+        headers=headers,
+        json={"metric_id": "glucose_fasting", "value": "5.0", "unit_source": "mmol/L"},
+    )
+    assert r.status_code == 201, r.text
+    obs = r.json()
+    assert obs["unit_normalized"] == "mg/dL"
+    assert float(obs["value_normalized"]) == pytest.approx(90.08, abs=0.05)
+
+    # Incompatible unit rejected
+    bad = client.post(
+        "/api/v1/observations",
+        headers=headers,
+        json={"metric_id": "glucose_fasting", "value": "5.0", "unit_source": "%"},
+    )
+    assert bad.status_code == 400
+
+    # Pending observation must not enter Youth Score
+    client.post(
+        "/api/v1/observations",
+        headers=headers,
+        json={"metric_id": "hba1c", "value": "9.0", "unit_source": "%", "review_status": "pending"},
+    )
+    s1 = client.get("/api/v1/score/current", headers=headers).json()
+    assert s1["engine"] == "lean4"
+    assert {b["metric_id"] for b in s1["biomarkers"]} == {"glucose_fasting"}
+
+    # Immutable correction appends revision 2 superseding revision 1
+    corr = client.post(
+        f"/api/v1/observations/{obs['id']}/correction",
+        headers=headers,
+        json={"value": "85", "unit_source": "mg/dL", "reason": "Corrected typo from lab slip"},
+    )
+    assert corr.status_code == 201, corr.text
+    rev2 = corr.json()
+    assert rev2["revision"] == 2
+    assert rev2["supersedes_id"] == obs["id"]
+    current = client.get("/api/v1/observations", headers=headers).json()
+    assert obs["id"] not in {o["id"] for o in current}
+    assert rev2["id"] in {o["id"] for o in current}
+
+
+def test_m2_connection_stub(client: TestClient):
+    tok = _signup(client, "m2@example.com")
+    r = client.post("/api/v1/connections/garmin/authorize", headers={"Authorization": f"Bearer {tok}"})
+    assert r.status_code == 501
+
+
+def test_sample_pdf_upload_parse_dedup_and_confirm(client: TestClient):
+    sample = (
+        Path(__file__).resolve().parents[2]
+        / "References/Annual Health Checkup-20261227T100626Z-1-001/Annual Health Checkup/2021/Thyrocare-Report-A38669100070143403_RLS.pdf"
+    )
+    if not sample.exists():
+        pytest.skip("Local sample PDFs not present")
+
+    tok = _signup(client, "pdf@example.com")
+    headers = {"Authorization": f"Bearer {tok}"}
+
+    pdf_bytes = sample.read_bytes()
+    up = client.post(
+        "/api/v1/lab-reports",
+        headers=headers,
+        files={"file": ("thyrocare.pdf", pdf_bytes, "application/pdf")},
+    )
+    assert up.status_code == 202, up.text
+    job_id = up.json()["job_id"]
+    assert up.json()["duplicate"] is False
+
+    # Duplicate upload returns same job id
+    dup = client.post(
+        "/api/v1/lab-reports",
+        headers=headers,
+        files={"file": ("thyrocare_copy.pdf", pdf_bytes, "application/pdf")},
+    )
+    assert dup.status_code == 202
+    assert dup.json()["duplicate"] is True
+    assert dup.json()["job_id"] == job_id
+
+    # Run background worker synchronously
+    assert run_once() is True
+
+    rep = client.get(f"/api/v1/lab-reports/{job_id}", headers=headers)
+    assert rep.status_code == 200
+    data = rep.json()
+    assert data["status"] == "needs_review"
+    assert data["lab_name"] == "Thyrocare"
+    assert len(data["rows"]) >= 8
+
+    # Raw PDF streams back decrypted
+    fresp = client.get(f"/api/v1/lab-reports/{job_id}/file", headers=headers)
+    assert fresp.status_code == 200
+    assert fresp.content.startswith(b"%PDF")
+
+    # Confirm with a fresh date so observations are not expired for scoring
+    confirm_rows = [
+        {"row_id": r["id"], "action": "approve", "metric_id": r["metric_id"], "value": r["value"], "unit": r["unit"]}
+        for r in data["rows"]
+        if r["metric_id"] and r["value"] and r["unit"]
+    ]
+    conf = client.post(
+        f"/api/v1/lab-reports/{job_id}/confirm",
+        headers=headers,
+        json={"collected_at": time.strftime("%Y-%m-%dT09:00:00+05:30"), "rows": confirm_rows},
+    )
+    assert conf.status_code == 200, conf.text
+    assert conf.json()["approved_count"] == len(confirm_rows)
+
+    score = client.get("/api/v1/score/current", headers=headers).json()
+    assert score["engine"] == "lean4"
+    assert score["youth_score"] is not None
+    assert score["verified_lab_count"] >= 5
