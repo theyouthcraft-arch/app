@@ -85,6 +85,7 @@
 - **Thyrocare technology column leak:** Trailing `PHOTOMETRY`/`CALCULATED` lowered match confidence from 95 → 72. Fixed with `_strip_trailing_tech()` in `backend/app/parser/lab_pdf.py` and widened lab-name detection to 40k chars (catching Tata 1mg Smart Reports).
 
 ### Next Steps (Milestone 2)
+- Android companion sync app plan: see [docs/plans/android-sync-plan.md](docs/plans/android-sync-plan.md).
 - Cloud wearable OAuth2 adapters (`POST /api/v1/connections/{provider}/authorize`, `/sync`, `DELETE /connections/{id}` — currently returning `501` stubs in `backend/app/routers/core.py`).
 - Metric-level source precedence rules in `core-lean/`.
 - Expand from Phase 0 (12 Quick Screen questions, 51 missions) to full 200-question baseline when the full question bank JSON is added.
