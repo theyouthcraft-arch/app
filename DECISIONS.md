@@ -68,20 +68,17 @@
 ## Current Status & Handoff Checklist
 
 - [x] **Repo & git init**, `.gitignore`, `backend/requirements*.txt`, `backend/.venv/` (commit `dbdd141`)
-- [x] **Biomarker catalog & Python reference scoring engine** (`backend/app/catalog/`, `backend/app/scoring/reference.py`)
-- [x] **Backend config, DB & SQLAlchemy models** (`backend/app/config.py`, `backend/app/db.py`, `backend/app/models.py`)
-- [ ] **Lean 4 verified core** (`core-lean/` — `Types.lean`, `Units.lean`, `Scoring.lean` exist; finish `Json.lean`, `Theorems.lean`, `Main.lean`, `fixtures/`, `scripts/parity_check.py`, build & verify parity)
-- [ ] **Backend services & API**:
-  - `security.py` (Argon2id, JWT, refresh sessions, encrypted blob storage)
-  - `scoring/engine.py` (Lean subprocess runner + fallback + audit `ScoreRun`)
-  - `parser/` (Indian lab PDF text extractor, alias matcher, unit/date/lab detector, optional LLM fallback)
-  - `worker.py` (durable DB job queue runner)
-  - `schemas.py`, `seed.py`, `routers/` (auth, profile/consent, catalog, lab_reports, observations, score, connections stub), `main.py`
-- [ ] **Frontend (`packages/core` + `apps/web`)**:
-  - Auth & onboarding (signup/login + consent + baseline profile + demo persona sign-in)
-  - PDF upload + live polling status
-  - Side-by-side Review Queue (Figure 1 of RFC) with inline PDF preview & confidence highlights
-  - Manual entry form (`POST /api/v1/observations`)
-  - Youth Score & Byomap-style insights Dashboard (Figure 2 of RFC) with domain breakdown, provenance drawer, critical safety banners, and observation correction modal
-- [ ] **Verification**: pytest suite, Lean proof build, parity check (fixtures + 500 random), end-to-end parsing of real sample PDFs in `References/`
-- [ ] **README.md**: clear instructions to host and test locally on a laptop
+- [x] **Biomarker catalog & Python reference scoring engine** (`backend/app/catalog/`, `backend/app/scoring/reference.py`) (commit `16e8dab`)
+- [x] **Backend config, DB & SQLAlchemy models** (`backend/app/config.py`, `backend/app/db.py`, `backend/app/models.py`) (commit `58d1cf3`)
+- [x] **Lean 4 verified core** (`core-lean/` — all proofs compile with zero `sorry`/`axiom`/`native_decide`; 6 deterministic + 500 random parity checks pass) (commit `296d86c`)
+- [x] **Backend services & API**: `security.py`, `schemas.py`, `scoring/engine.py`, `seed.py`, `parser/`, `worker.py`, `routers/`, `main.py`, `tests/test_api.py` (6/6 pytest passing against Lean 4 binary) (commits `11400de`, `7128c4a`, `f197406`)
+- [x] **Frontend (`packages/core` + `apps/web`)**: Auth/consent/demo personas, Dashboard (RFC Fig 2) with critical banners, provenance modal & immutable correction, Upload & side-by-side Review Queue (RFC Fig 1), Manual Entry, Account/Profile/Consent. Built cleanly via `npm run build`.
+- [x] **README.md**: clear instructions to host and test locally on a laptop.
+
+### Notable Bugs Caught & Fixed During M1
+- **JWT expiry timezone bug:** `datetime.utcnow()` (naive) `.timestamp()` used local IST (+05:30) so tokens expired immediately. Fixed in `backend/app/security.py` to use `datetime.now(UTC)`.
+- **Thyrocare technology column leak:** Trailing `PHOTOMETRY`/`CALCULATED` lowered match confidence from 95 → 72. Fixed with `_strip_trailing_tech()` in `backend/app/parser/lab_pdf.py` and widened lab-name detection to 40k chars (catching Tata 1mg Smart Reports).
+
+### Next Steps (Milestone 2)
+- Cloud wearable OAuth2 adapters (`POST /api/v1/connections/{provider}/authorize`, `/sync`, `DELETE /connections/{id}` — currently returning `501` stubs in `backend/app/routers/core.py`).
+- Metric-level source precedence rules in `core-lean/`.
