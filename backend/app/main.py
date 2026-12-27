@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.db import Base, SessionLocal, engine
-from app.routers import auth, core, lab_reports
+from app.routers import auth, core, journey, lab_reports
 from app.seed import ensure_seed_personas
 from app.worker import BackgroundWorker
 
@@ -52,6 +52,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(lab_reports.router)
     app.include_router(core.router)
+    app.include_router(journey.router)
 
     @app.get("/healthz")
     def healthz() -> dict:

@@ -87,3 +87,10 @@
 ### Next Steps (Milestone 2)
 - Cloud wearable OAuth2 adapters (`POST /api/v1/connections/{provider}/authorize`, `/sync`, `DELETE /connections/{id}` — currently returning `501` stubs in `backend/app/routers/core.py`).
 - Metric-level source precedence rules in `core-lean/`.
+- Expand from Phase 0 (12 Quick Screen questions, 51 missions) to full 200-question baseline when the full question bank JSON is added.
+
+### Reference Website Feature Parity (Added after M1)
+- Integrated Phase 0 **Quick Screen** (`backend/app/catalog/quick_screen.json`, 12 questions across 5 categories, Life-days loss & reclaimable estimates, scientific DOI links, `I'm in!` commitments).
+- Integrated **Missions** (`backend/app/catalog/missions.json`, 51 action steps across Daily/Weekly/Monthly/Quarterly/Event-based rhythms, 232 feedback messages, check-ins, `Excellent`/`Good`/`Needs action`/`Logged` ratings, progress bars toward Done & Dusted).
+- Integrated **Done & Dusted** (Claimed Life-days + Not relevant + one-tap restore) and unified **Scorecard** (`Potential loss`, `Still to claim`, `Claimed Life-days`, `Life-years gained = Claimed / 365.25`) alongside the Blood Report Youth Score.
+- Backend API: `/api/v1/journey/*` (`backend/app/routers/journey.py`) backed by `QuickScreenAnswer`, `MissionCheckin`, and `MissionState` tables.

@@ -213,3 +213,43 @@ class ScoreRun(Base):
     response: Mapped[dict[str, Any]] = mapped_column(JSON)
     youth_score: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+# --- Quick Screen, Missions & Done & Dusted (Life-days journey) ---
+
+
+class QuickScreenAnswer(Base):
+    __tablename__ = "quick_screen_answers"
+    __table_args__ = (UniqueConstraint("user_id", "question_id", name="uq_qs_user_question"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    question_id: Mapped[str] = mapped_column(String(32))
+    option_index: Mapped[int | None] = mapped_column(Integer)
+    committed: Mapped[bool] = mapped_column(Boolean, default=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class MissionCheckin(Base):
+    __tablename__ = "mission_checkins"
+    __table_args__ = (UniqueConstraint("user_id", "action_id", "period_key", name="uq_mission_checkin_period"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    action_id: Mapped[str] = mapped_column(String(32))
+    period_key: Mapped[str] = mapped_column(String(16))
+    value_json: Mapped[Any] = mapped_column(JSON)
+    rating: Mapped[str] = mapped_column(String(24))  # Excellent | Good | Needs action | Logged
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class MissionState(Base):
+    __tablename__ = "mission_states"
+    __table_args__ = (UniqueConstraint("user_id", "action_id", name="uq_mission_state"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    action_id: Mapped[str] = mapped_column(String(32))
+    state: Mapped[str] = mapped_column(String(16))  # claimed | skipped
+    claimed_days: Mapped[str] = mapped_column(String(24), default="0")
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)

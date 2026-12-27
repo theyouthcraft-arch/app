@@ -183,3 +183,75 @@ export interface ScoreResponse {
   verified_lab_count: number;
   total_observation_count: number;
 }
+
+export interface JourneyScorecard {
+  answered_questions: number;
+  total_questions: number;
+  committed_questions: number;
+  potential_loss_days: number;
+  reclaimable_days: number;
+  still_to_claim_days: number;
+  claimed_days: number;
+  life_years_gained: number;
+  active_missions: number;
+  done_count: number;
+  skipped_count: number;
+  qs_answered_ids: string[];
+}
+
+export interface QuickScreenQuestion {
+  id: string;
+  c: string;
+  s: string;
+  k: string;
+  q: string;
+  d: string;
+  m: string;
+  o: string[];
+  l: number[];
+  r: number[];
+  a: string;
+  t: string;
+  u: string;
+}
+
+export interface QuickScreenResponse {
+  categories: string[];
+  questions: QuickScreenQuestion[];
+  answers: Record<string, { option_index: number | null; committed: boolean }>;
+  scorecard: JourneyScorecard;
+}
+
+export interface MissionItem {
+  id: string;
+  question_id: string;
+  question_text: string;
+  category: string;
+  subcategory: string;
+  action: string;
+  prompt: string;
+  period: "D" | "W" | "M" | "Q" | "E";
+  input_type: string;
+  options: string[] | null;
+  unit: string | null;
+  weight_pct: number;
+  claim_days: number;
+  in_my_missions: boolean;
+  period_key: string;
+  current_value: number | string | null;
+  current_rating: "Excellent" | "Good" | "Needs action" | "Logged" | null;
+  feedback: string | null;
+  progress_pos: number;
+  progress_req: number;
+  ready_to_claim: boolean;
+  state: "active" | "claimed" | "skipped";
+  claimed_days: number;
+}
+
+export interface MissionsResponse {
+  categories: string[];
+  periods: { k: string; n: string }[];
+  has_committed: boolean;
+  items: MissionItem[];
+  scorecard: JourneyScorecard;
+}

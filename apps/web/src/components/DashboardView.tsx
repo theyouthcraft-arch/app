@@ -13,7 +13,7 @@ import {
 import { api } from "../lib/api";
 
 interface DashboardViewProps {
-  onNavigate: (tab: "dashboard" | "upload" | "manual" | "account", reportId?: string) => void;
+  onNavigate: (tab: "dashboard" | "quick-screen" | "missions" | "done" | "upload" | "manual" | "account", reportId?: string) => void;
 }
 
 const STATUS_STYLES: Record<
@@ -53,7 +53,13 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
     queryFn: () => api.currentScore(),
   });
 
+  const journeyQ = useQuery({
+    queryKey: ["journey-scorecard"],
+    queryFn: () => api.journeyScorecard(),
+  });
+
   const data = scoreQ.data;
+  const jc = journeyQ.data;
 
   async function submitCorrection(e: React.FormEvent) {
     e.preventDefault();
@@ -122,6 +128,75 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Life-days & Life-years gained journey strip (matches YouthCraft Scorecard) */}
+      {jc && (
+        <div className="bg-white border border-yc-line rounded-3xl p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-brand-700">
+                Your Life-years Gained
+              </p>
+              <h2 className="text-lg font-bold text-yc-ink">
+                Craft a Younger You. Gain Life Days.
+              </h2>
+            </div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={() => onNavigate("quick-screen")}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold border border-yc-line hover:border-brand-400 text-yc-ink"
+              >
+                1. Quick Screen ({jc.answered_questions}/{jc.total_questions})
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate("missions")}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold border border-yc-line hover:border-brand-400 text-yc-ink"
+              >
+                2. Missions ({jc.active_missions})
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate("done")}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold bg-yc-mint border border-brand-200 text-brand-800"
+              >
+                3. Done &amp; Dusted ({jc.done_count})
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="rounded-2xl bg-rose-50/70 border border-rose-200/70 px-4 py-3">
+              <span className="block text-[11px] text-rose-700 font-medium">Potential loss</span>
+              <strong className="text-xl font-bold tabular-nums text-rose-900">
+                {jc.potential_loss_days.toLocaleString()} d
+              </strong>
+            </div>
+            <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 px-4 py-3">
+              <span className="block text-[11px] text-amber-800 font-medium">Still to claim</span>
+              <strong className="text-xl font-bold tabular-nums text-amber-900">
+                {jc.still_to_claim_days.toLocaleString()} d
+              </strong>
+            </div>
+            <div className="rounded-2xl bg-yc-mint border border-brand-200/70 px-4 py-3">
+              <span className="block text-[11px] text-brand-700 font-medium">Claimed Life-days</span>
+              <strong className="text-xl font-bold tabular-nums text-brand-900">
+                {jc.claimed_days.toLocaleString()} d
+              </strong>
+            </div>
+            <div
+              className="rounded-2xl px-4 py-3 text-white"
+              style={{ background: "linear-gradient(140deg, #174f40, #1e8063)" }}
+            >
+              <span className="block text-[11px] text-white/75 font-medium">Life-years gained</span>
+              <strong className="text-xl font-bold tabular-nums text-yc-lime">
+                {jc.life_years_gained.toFixed(2)} yrs
+              </strong>
+            </div>
+          </div>
         </div>
       )}
 

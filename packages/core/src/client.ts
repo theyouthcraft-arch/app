@@ -3,8 +3,11 @@ import type {
   AuthResponse,
   CatalogResponse,
   ConfirmRowInput,
+  JourneyScorecard,
   LabReport,
+  MissionsResponse,
   Observation,
+  QuickScreenResponse,
   ScoreResponse,
   UploadReportResponse,
   User,
@@ -110,5 +113,23 @@ export function createYouthCraftClient(opts: ClientOptions) {
       }
     ) => req<Observation>(`/api/v1/observations/${obsId}/correction`, { method: "POST", body: JSON.stringify(body) }),
     currentScore: () => req<ScoreResponse>("/api/v1/score/current"),
+    quickScreen: () => req<QuickScreenResponse>("/api/v1/journey/quick-screen"),
+    answerQuickScreen: (body: { question_id: string; option_index?: number; committed?: boolean }) =>
+      req<{ ok: boolean; scorecard: JourneyScorecard }>("/api/v1/journey/quick-screen/answer", {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+    missions: () => req<MissionsResponse>("/api/v1/journey/missions"),
+    checkinMission: (action_id: string, value: number | string) =>
+      req<{ ok: boolean; period_key: string; rating: string; scorecard: JourneyScorecard }>(
+        "/api/v1/journey/missions/checkin",
+        { method: "POST", body: JSON.stringify({ action_id, value }) }
+      ),
+    setMissionState: (action_id: string, state: "active" | "claimed" | "skipped") =>
+      req<{ ok: boolean; state: string; scorecard: JourneyScorecard }>(
+        `/api/v1/journey/missions/${action_id}/state`,
+        { method: "POST", body: JSON.stringify({ state }) }
+      ),
+    journeyScorecard: () => req<JourneyScorecard>("/api/v1/journey/scorecard"),
   };
 }

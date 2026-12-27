@@ -1,0 +1,377 @@
+{
+  "cats": [
+    "Environment & preventive care",
+    "Lifestyle: Physical activity",
+    "Lifestyle: Substance use",
+    "Physiological",
+    "Psychological"
+  ],
+  "qs": [
+    {
+      "id": "Q002",
+      "c": "Physiological",
+      "s": "Cardiovascular",
+      "k": "Other Physiological",
+      "q": "Do you get breathless climbing two flights of stairs?",
+      "d": "Reduced aerobic capacity (VO2max)",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "Never",
+        "Rarely (a few times a year)",
+        "Sometimes (about monthly)",
+        "Often (weekly or more)"
+      ],
+      "l": [
+        0,
+        112.5,
+        270,
+        450
+      ],
+      "r": [
+        0,
+        46.66,
+        111.98,
+        186.64
+      ],
+      "a": "Aerobic exercise 150 min/week plus short intervals",
+      "t": "[INDIRECT EVIDENCE] Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events in healthy men and women: a meta-analysis (JAMA, 2009)",
+      "u": "https://doi.org/10.1001/jama.2009.681"
+    },
+    {
+      "id": "Q011",
+      "c": "Physiological",
+      "s": "Musculoskeletal",
+      "k": "Metabolic & Biomarkers",
+      "q": "Do you find it hard to walk 1 km at a steady pace?",
+      "d": "Slower gait speed",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "Never",
+        "Rarely (a few times a year)",
+        "Sometimes (about monthly)",
+        "Often (weekly or more)"
+      ],
+      "l": [
+        0,
+        112.5,
+        270,
+        450
+      ],
+      "r": [
+        0,
+        32.23,
+        77.36,
+        128.93
+      ],
+      "a": "Daily walking programme plus strength and balance work",
+      "t": "Gait speed and survival in older adults (JAMA, 2011)",
+      "u": "https://doi.org/10.1001/jama.2010.1923"
+    },
+    {
+      "id": "Q030",
+      "c": "Physiological",
+      "s": "Endocrine",
+      "k": "Other Physiological",
+      "q": "What is your waist circumference?",
+      "d": "Decreased insulin sensitivity",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "Below 80 cm (F) / 94 cm (M)",
+        "80-87 cm (F) / 94-101 cm (M)",
+        "88-99 cm (F) / 102-109 cm (M)",
+        "100+ cm (F) / 110+ cm (M)"
+      ],
+      "l": [
+        0,
+        90,
+        195,
+        300
+      ],
+      "r": [
+        0,
+        32.58,
+        70.6,
+        108.61
+      ],
+      "a": "Calorie control, exercise, fibre-rich diet",
+      "t": "General and abdominal adiposity and risk of death in Europe (NEJM, 2008)",
+      "u": "https://doi.org/10.1056/NEJMoa0801891"
+    },
+    {
+      "id": "Q035",
+      "c": "Physiological",
+      "s": "Sleep",
+      "k": "Sleep",
+      "q": "How many hours do you usually sleep?",
+      "d": "Shortened sleep duration",
+      "m": "Tier 3: Device Auto-Capture",
+      "o": [
+        "7 to 9 hours",
+        "6 to 7 hours",
+        "5 to 6 hours",
+        "Under 5 hours or over 10 hours"
+      ],
+      "l": [
+        0,
+        72,
+        156,
+        240
+      ],
+      "r": [
+        0,
+        31.15,
+        67.49,
+        103.82
+      ],
+      "a": "Fixed schedule with a 7-9 hour sleep window",
+      "t": "Sleep duration and all-cause mortality: a systematic review and meta-analysis of prospective studies (Sleep, 2010)",
+      "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2864873/"
+    },
+    {
+      "id": "Q040",
+      "c": "Physiological",
+      "s": "Body composition",
+      "k": "Other Physiological",
+      "q": "What is your BMI?",
+      "d": "Increased visceral fat",
+      "m": "Tier 2: Manual Input (Detailed)",
+      "o": [
+        "18.5 to 24.9",
+        "25 to 29.9",
+        "30 to 34.9",
+        "35 or above, or below 18.5"
+      ],
+      "l": [
+        0,
+        90,
+        216,
+        360
+      ],
+      "r": [
+        0,
+        46.15,
+        110.77,
+        184.62
+      ],
+      "a": "Gradual weight loss via diet and exercise",
+      "t": "Body-mass index and all-cause mortality: individual-participant-data meta-analysis of 239 prospective studies in four continents (Lancet, 2016)",
+      "u": "https://doi.org/10.1016/S0140-6736(16)30175-1"
+    },
+    {
+      "id": "Q091",
+      "c": "Psychological",
+      "s": "Mood",
+      "k": "Social / Mind",
+      "q": "Have you felt down or lost interest in things for 2+ weeks recently?",
+      "d": "Depression",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "Never",
+        "Rarely (a few times a year)",
+        "Sometimes (about monthly)",
+        "Often (weekly or more)"
+      ],
+      "l": [
+        0,
+        150,
+        360,
+        600
+      ],
+      "r": [
+        0,
+        60.17,
+        144.4,
+        240.66
+      ],
+      "a": "Therapy, exercise, treatment as advised",
+      "t": "Depression and mortality \u2013 systematic reviews and meta-analyses of cohort studies",
+      "u": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "id": "Q093",
+      "c": "Psychological",
+      "s": "Social",
+      "k": "Social / Mind",
+      "q": "Do you feel lonely?",
+      "d": "Loneliness",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "Never",
+        "Rarely (a few times a year)",
+        "Sometimes (about monthly)",
+        "Often (weekly or more)"
+      ],
+      "l": [
+        0,
+        112.5,
+        270,
+        450
+      ],
+      "r": [
+        0,
+        45.12,
+        108.3,
+        180.5
+      ],
+      "a": "Join groups, schedule regular social contact",
+      "t": "Social relationships and mortality risk: a meta-analytic review (PLoS Med, 2010)",
+      "u": "https://doi.org/10.1371/journal.pmed.1000316"
+    },
+    {
+      "id": "Q101",
+      "c": "Lifestyle: Physical activity",
+      "s": "Whole body",
+      "k": "Activity",
+      "q": "How many minutes of moderate or vigorous exercise do you do per week?",
+      "d": "Reduced aerobic capacity / sarcopenia (driver)",
+      "m": "Tier 2: Manual Input (Detailed)",
+      "o": [
+        "150 minutes or more",
+        "75 to 149 minutes",
+        "30 to 74 minutes",
+        "Under 30 minutes"
+      ],
+      "l": [
+        0,
+        330,
+        715,
+        1100
+      ],
+      "r": [
+        0,
+        199.12,
+        431.43,
+        663.74
+      ],
+      "a": "Build up to 150+ min/week of brisk walking, cycling or swimming",
+      "t": "Leisure time physical activity and mortality: a detailed pooled analysis of the dose-response relationship (JAMA Intern Med, 2015)",
+      "u": "https://doi.org/10.1001/jamainternmed.2015.0533"
+    },
+    {
+      "id": "Q133",
+      "c": "Lifestyle: Substance use",
+      "s": "Respiratory / Cardiovascular",
+      "k": "Substance",
+      "q": "What is your smoking status?",
+      "d": "COPD, atherosclerosis, cancer (driver)",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "Never smoked",
+        "Quit over 10 years ago",
+        "Quit under 10 years ago",
+        "Current smoker, under 10 a day",
+        "Current smoker, 10 or more a day"
+      ],
+      "l": [
+        0,
+        525,
+        1400,
+        2625,
+        3500
+      ],
+      "r": [
+        0,
+        339.41,
+        905.1,
+        1697.06,
+        2262.75
+      ],
+      "a": "Quit with medication, counselling and support; most benefit returns over time",
+      "t": "21st-Century Hazards of Smoking and Benefits of Cessation in the United States (NEJM, 2013)",
+      "u": "https://doi.org/10.1056/NEJMsa1211128"
+    },
+    {
+      "id": "Q137",
+      "c": "Lifestyle: Substance use",
+      "s": "Liver / Brain",
+      "k": "Substance",
+      "q": "How many alcoholic drinks do you have per week?",
+      "d": "Liver disease, cancer, brain atrophy (driver)",
+      "m": "Tier 2: Manual Input (Detailed)",
+      "o": [
+        "None",
+        "1 to 7",
+        "8 to 14",
+        "15 to 28",
+        "29 or more"
+      ],
+      "l": [
+        0,
+        180,
+        720,
+        1350,
+        1800
+      ],
+      "r": [
+        0,
+        124.13,
+        496.51,
+        930.96,
+        1241.28
+      ],
+      "a": "Reduce to the lowest safe level; seek support if hard",
+      "t": "Risk thresholds for alcohol consumption: combined analysis of individual-participant data for 599 912 current drinkers in 83 prospective studies (Lancet, 2018)",
+      "u": "https://doi.org/10.1016/S0140-6736(18)30134-X"
+    },
+    {
+      "id": "Q167",
+      "c": "Environment & preventive care",
+      "s": "Respiratory / Cardiovascular",
+      "k": "Preventive & Environment",
+      "q": "How would you rate outdoor air pollution where you live or work?",
+      "d": "Lung and cardiovascular damage (driver)",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "Low",
+        "Moderate",
+        "High",
+        "Very high"
+      ],
+      "l": [
+        0,
+        280,
+        525,
+        700
+      ],
+      "r": [
+        0,
+        72.41,
+        135.77,
+        181.02
+      ],
+      "a": "Use air purifiers, avoid busy roads, check air quality",
+      "t": "Air pollution (PM2.5) and mortality \u2013 large global burden and cohort meta-analyses",
+      "u": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "id": "Q177",
+      "c": "Environment & preventive care",
+      "s": "Immune",
+      "k": "Preventive & Environment",
+      "q": "Are you up to date with recommended vaccines (flu, COVID, pneumococcal, shingles, tetanus)?",
+      "d": "Immunosenescence (driver)",
+      "m": "Tier 1: Manual Input (Simple)",
+      "o": [
+        "All up to date",
+        "Most up to date",
+        "Some up to date",
+        "None or unsure"
+      ],
+      "l": [
+        0,
+        90,
+        195,
+        300
+      ],
+      "r": [
+        0,
+        59.35,
+        128.59,
+        197.83
+      ],
+      "a": "Review vaccine schedule with a doctor or pharmacist",
+      "t": "Vaccination (influenza, pneumococcal, COVID, shingles) and mortality reduction \u2013 trial and observational data",
+      "u": "https://pubmed.ncbi.nlm.nih.gov/"
+    }
+  ]
+}

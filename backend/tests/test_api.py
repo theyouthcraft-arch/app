@@ -201,3 +201,55 @@ def test_sample_pdf_upload_parse_dedup_and_confirm(client: TestClient):
     assert score["engine"] == "lean4"
     assert score["youth_score"] is not None
     assert score["verified_lab_count"] >= 5
+
+
+def test_journey_quick_screen_missions_and_done_dusted(client: TestClient):
+    tok = _signup(client, "journey@example.com")
+    headers = {"Authorization": f"Bearer {tok}"}
+
+    qs = client.get("/api/v1/journey/quick-screen", headers=headers)
+    assert qs.status_code == 200
+    assert len(qs.json()["questions"]) == 12
+
+    # Answer and commit Q002
+    ans = client.post(
+        "/api/v1/journey/quick-screen/answer",
+        headers=headers,
+        json={"question_id": "Q002", "option_index": 3, "committed": True},
+    )
+    assert ans.status_code == 200
+    assert ans.json()["scorecard"]["potential_loss_days"] == 450.0
+    assert ans.json()["scorecard"]["committed_questions"] == 1
+
+    # Load missions and log a check-in on AT-Q002-02 (Short intervals, weekly)
+    ms = client.get("/api/v1/journey/missions", headers=headers)
+    assert ms.status_code == 200
+    assert len(ms.json()["items"]) == 51
+    ci = client.post(
+        "/api/v1/journey/missions/checkin",
+        headers=headers,
+        json={"action_id": "AT-Q002-02", "value": 2},
+    )
+    assert ci.status_code == 200
+    assert ci.json()["rating"] == "Excellent"
+
+    # Claim Life-days and verify Scorecard updates
+    cl = client.post(
+        "/api/v1/journey/missions/AT-Q002-02/state",
+        headers=headers,
+        json={"state": "claimed"},
+    )
+    assert cl.status_code == 200
+    sc = cl.json()["scorecard"]
+    assert sc["done_count"] == 1
+    assert sc["claimed_days"] > 0
+    assert sc["life_years_gained"] > 0
+
+    # Restore back to active
+    rs = client.post(
+        "/api/v1/journey/missions/AT-Q002-02/state",
+        headers=headers,
+        json={"state": "active"},
+    )
+    assert rs.status_code == 200
+    assert rs.json()["scorecard"]["done_count"] == 0

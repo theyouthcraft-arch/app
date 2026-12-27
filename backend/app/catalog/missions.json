@@ -1,0 +1,1998 @@
+{
+  "cats": [
+    "Environment & preventive care",
+    "Lifestyle: Physical activity",
+    "Lifestyle: Substance use",
+    "Physiological",
+    "Psychological"
+  ],
+  "pers": [
+    {
+      "k": "D",
+      "n": "Daily"
+    },
+    {
+      "k": "W",
+      "n": "Weekly"
+    },
+    {
+      "k": "M",
+      "n": "Monthly"
+    },
+    {
+      "k": "Q",
+      "n": "Quarterly"
+    },
+    {
+      "k": "E",
+      "n": "Event-based"
+    }
+  ],
+  "rows": [
+    {
+      "i": "AT-Q002-01",
+      "q": "Q002",
+      "c": "Physiological",
+      "s": "Cardiovascular",
+      "a": "Aerobic minutes",
+      "t": "How many minutes of aerobic activity (brisk walk, cycling, swimming) did you do today?",
+      "P": "D",
+      "ty": "Number (min)",
+      "m": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "o": null,
+      "u": "min",
+      "n": [
+        "ws",
+        150.0
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q002-02",
+      "q": "Q002",
+      "c": "Physiological",
+      "s": "Cardiovascular",
+      "a": "Short intervals",
+      "t": "How many short interval sessions (e.g. 1 min fast / 2 min easy, repeated) did you do this week?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        18,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4+"
+      ],
+      "rt": [
+        "N",
+        "E",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q002-03",
+      "q": "Q002",
+      "c": "Physiological",
+      "s": "Cardiovascular",
+      "a": "Stair breathlessness",
+      "t": "How breathless are you now after climbing two flights of stairs?",
+      "P": "M",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        19,
+        3
+      ],
+      "o": [
+        "Not at all",
+        "Slightly",
+        "Moderately",
+        "Very",
+        "Unable"
+      ],
+      "rt": [
+        "E",
+        "E",
+        "G",
+        "N",
+        "N"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q002-04",
+      "q": "Q002",
+      "c": "Physiological",
+      "s": "Cardiovascular",
+      "a": "Red flag",
+      "t": "Any chest pain, fainting or sudden breathlessness during exercise?",
+      "P": "E",
+      "ty": "Yes / No",
+      "m": [
+        10,
+        11,
+        20,
+        9
+      ],
+      "o": [
+        "Yes",
+        "No"
+      ],
+      "rt": [
+        "N",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q011-01",
+      "q": "Q011",
+      "c": "Physiological",
+      "s": "Musculoskeletal",
+      "a": "Daily walk",
+      "t": "How many minutes did you walk today?",
+      "P": "D",
+      "ty": "Number (min)",
+      "m": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "o": null,
+      "u": "min",
+      "n": null,
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q011-02",
+      "q": "Q011",
+      "c": "Physiological",
+      "s": "Musculoskeletal",
+      "a": "Steps",
+      "t": "How many steps did you take today?",
+      "P": "D",
+      "ty": "Number (steps)",
+      "m": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "o": null,
+      "u": "steps",
+      "n": null,
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q011-03",
+      "q": "Q011",
+      "c": "Physiological",
+      "s": "Musculoskeletal",
+      "a": "Strength work",
+      "t": "How many strength sessions did you do this week?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        35,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4+"
+      ],
+      "rt": [
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q011-04",
+      "q": "Q011",
+      "c": "Physiological",
+      "s": "Musculoskeletal",
+      "a": "Balance work",
+      "t": "How many balance sessions did you do this week (single-leg stand, tai chi, heel-to-toe walk)?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        35,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4+"
+      ],
+      "rt": [
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q011-05",
+      "q": "Q011",
+      "c": "Physiological",
+      "s": "Musculoskeletal",
+      "a": "1 km walk",
+      "t": "Can you walk 1 km at a steady pace without stopping?",
+      "P": "M",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        45,
+        3
+      ],
+      "o": [
+        "Yes, easily",
+        "Yes, with effort",
+        "No"
+      ],
+      "rt": [
+        "E",
+        "E",
+        "N"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q030-01",
+      "q": "Q030",
+      "c": "Physiological",
+      "s": "Endocrine",
+      "a": "Calorie control",
+      "t": "Did you keep to your planned portions today (no second helpings, no mindless snacking)?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        75,
+        3
+      ],
+      "o": [
+        "Yes",
+        "Mostly",
+        "No"
+      ],
+      "rt": [
+        "E",
+        "G",
+        "N"
+      ],
+      "w": 34,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q030-02",
+      "q": "Q030",
+      "c": "Physiological",
+      "s": "Endocrine",
+      "a": "Exercise",
+      "t": "On how many days this week did you do 30+ minutes of exercise?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        5,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 33,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q030-03",
+      "q": "Q030",
+      "c": "Physiological",
+      "s": "Endocrine",
+      "a": "Fibre-rich diet",
+      "t": "How many fibre-rich servings did you have today (vegetables, fruit, whole grains, dal)?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        67,
+        3
+      ],
+      "o": [
+        "0\u20132",
+        "3\u20134",
+        "5\u20136",
+        "7+"
+      ],
+      "rt": [
+        "N",
+        "G",
+        "E",
+        "E"
+      ],
+      "w": 33,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q030-04",
+      "q": "Q030",
+      "c": "Physiological",
+      "s": "Endocrine",
+      "a": "Waist",
+      "t": "What is your waist circumference at the navel (cm)?",
+      "P": "M",
+      "ty": "Number (cm)",
+      "m": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "o": null,
+      "u": "cm",
+      "n": null,
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q035-01",
+      "q": "Q035",
+      "c": "Physiological",
+      "s": "Sleep",
+      "a": "Fixed schedule",
+      "t": "On how many days this week did you keep your fixed bedtime and wake time (within 30 minutes)?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        5,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q035-02",
+      "q": "Q035",
+      "c": "Physiological",
+      "s": "Sleep",
+      "a": "Sleep hours",
+      "t": "How many hours did you sleep last night?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        72,
+        3
+      ],
+      "o": [
+        "<5",
+        "5\u20136",
+        "6\u20137",
+        "7\u20138",
+        "8\u20139",
+        "9+"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "G"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q035-03",
+      "q": "Q035",
+      "c": "Physiological",
+      "s": "Sleep",
+      "a": "Bedtime",
+      "t": "What time did you go to bed last night?",
+      "P": "D",
+      "ty": "Number (time)",
+      "m": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "o": null,
+      "u": "time",
+      "n": null,
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q035-04",
+      "q": "Q035",
+      "c": "Physiological",
+      "s": "Sleep",
+      "a": "Wake time",
+      "t": "What time did you wake up today?",
+      "P": "D",
+      "ty": "Number (time)",
+      "m": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "o": null,
+      "u": "time",
+      "n": null,
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q040-01",
+      "q": "Q040",
+      "c": "Physiological",
+      "s": "Body composition",
+      "a": "Weight",
+      "t": "What is your weight today (kg, same scale, morning)?",
+      "P": "M",
+      "ty": "Number (kg)",
+      "m": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "o": null,
+      "u": "kg",
+      "n": null,
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q040-02",
+      "q": "Q040",
+      "c": "Physiological",
+      "s": "Body composition",
+      "a": "Diet portions",
+      "t": "Did you keep to your planned portions today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        75,
+        3
+      ],
+      "o": [
+        "Yes",
+        "Mostly",
+        "No"
+      ],
+      "rt": [
+        "E",
+        "G",
+        "N"
+      ],
+      "w": 34,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q040-03",
+      "q": "Q040",
+      "c": "Physiological",
+      "s": "Body composition",
+      "a": "Sugary drinks and sweets",
+      "t": "How many sugary drinks or sweet snacks did you have today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        2,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3+"
+      ],
+      "rt": [
+        "E",
+        "E",
+        "G",
+        "N"
+      ],
+      "w": 33,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q040-04",
+      "q": "Q040",
+      "c": "Physiological",
+      "s": "Body composition",
+      "a": "Exercise",
+      "t": "On how many days this week did you do 30+ minutes of exercise?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        5,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 33,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q091-01",
+      "q": "Q091",
+      "c": "Psychological",
+      "s": "Mood",
+      "a": "Therapy",
+      "t": "How many therapy or counselling sessions did you attend this week?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        135,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2+",
+        "Not advised"
+      ],
+      "rt": [
+        "N",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 34,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": [
+        "Not advised"
+      ]
+    },
+    {
+      "i": "AT-Q091-02",
+      "q": "Q091",
+      "c": "Psychological",
+      "s": "Mood",
+      "a": "Exercise",
+      "t": "On how many days this week did you do 30+ minutes of exercise?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        5,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 33,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q091-03",
+      "q": "Q091",
+      "c": "Psychological",
+      "s": "Mood",
+      "a": "Treatment",
+      "t": "Did you take your mood medicine as prescribed today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "o": [
+        "Yes, all doses",
+        "Missed some",
+        "No",
+        "Not prescribed any"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "N",
+        "E"
+      ],
+      "w": 33,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": [
+        "Not prescribed any"
+      ]
+    },
+    {
+      "i": "AT-Q091-04",
+      "q": "Q091",
+      "c": "Psychological",
+      "s": "Mood",
+      "a": "Mood",
+      "t": "How was your mood today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        136,
+        3
+      ],
+      "o": [
+        "Very low",
+        "Low",
+        "Okay",
+        "Good",
+        "Very good"
+      ],
+      "rt": [
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q091-05",
+      "q": "Q091",
+      "c": "Psychological",
+      "s": "Mood",
+      "a": "Interest",
+      "t": "On how many days this week did you enjoy your usual activities?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        5,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q091-06",
+      "q": "Q091",
+      "c": "Psychological",
+      "s": "Mood",
+      "a": "Self-harm thoughts",
+      "t": "Any thoughts of harming yourself or that life is not worth living?",
+      "P": "E",
+      "ty": "Yes / No",
+      "m": [
+        10,
+        11,
+        137,
+        9
+      ],
+      "o": [
+        "Yes",
+        "No"
+      ],
+      "rt": [
+        "N",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q093-01",
+      "q": "Q093",
+      "c": "Psychological",
+      "s": "Social",
+      "a": "Group activities",
+      "t": "How many group activities (club, class, faith group, hobby group, volunteering) did you attend this week?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        139,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3+"
+      ],
+      "rt": [
+        "N",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q093-02",
+      "q": "Q093",
+      "c": "Psychological",
+      "s": "Social",
+      "a": "Social contact",
+      "t": "On how many days this week did you speak to or meet someone you care about?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        41,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q093-03",
+      "q": "Q093",
+      "c": "Psychological",
+      "s": "Social",
+      "a": "Loneliness",
+      "t": "How often did you feel lonely this month?",
+      "P": "M",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        140,
+        3
+      ],
+      "o": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often"
+      ],
+      "rt": [
+        "E",
+        "E",
+        "N",
+        "N"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q101-01",
+      "q": "Q101",
+      "c": "Lifestyle: Physical activity",
+      "s": "Whole body",
+      "a": "Aerobic minutes",
+      "t": "How many minutes of moderate or vigorous exercise (brisk walk, cycling, swimming) did you do today?",
+      "P": "D",
+      "ty": "Number (min)",
+      "m": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "o": null,
+      "u": "min",
+      "n": [
+        "ws",
+        150.0
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q101-02",
+      "q": "Q101",
+      "c": "Lifestyle: Physical activity",
+      "s": "Whole body",
+      "a": "Planned minutes",
+      "t": "On how many days this week did you complete your planned exercise minutes?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        5,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rt": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "G",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 100,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q101-03",
+      "q": "Q101",
+      "c": "Lifestyle: Physical activity",
+      "s": "Whole body",
+      "a": "Exercise symptoms",
+      "t": "Chest pain, fainting or severe breathlessness during exercise?",
+      "P": "E",
+      "ty": "Yes / No",
+      "m": [
+        10,
+        11,
+        20,
+        9
+      ],
+      "o": [
+        "Yes",
+        "No"
+      ],
+      "rt": [
+        "N",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q133-01",
+      "q": "Q133",
+      "c": "Lifestyle: Substance use",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Tobacco today",
+      "t": "How many cigarettes/bidis or other tobacco products did you use today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        29,
+        3
+      ],
+      "o": [
+        "0",
+        "1\u20135",
+        "6\u201310",
+        "11\u201320",
+        "20+"
+      ],
+      "rt": [
+        "E",
+        "G",
+        "N",
+        "N",
+        "N"
+      ],
+      "w": 25,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q133-02",
+      "q": "Q133",
+      "c": "Lifestyle: Substance use",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Quit date",
+      "t": "Have you set a quit date?",
+      "P": "E",
+      "ty": "Single choice",
+      "m": [
+        21,
+        22,
+        23,
+        9
+      ],
+      "o": [
+        "Not yet",
+        "Set",
+        "Quit"
+      ],
+      "rt": [
+        "N",
+        "G",
+        "E"
+      ],
+      "w": 25,
+      "f": 2,
+      "rq": 1,
+      "wn": 1,
+      "na": []
+    },
+    {
+      "i": "AT-Q133-03",
+      "q": "Q133",
+      "c": "Lifestyle: Substance use",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Quit medicine",
+      "t": "Did you use your quit medicine (e.g. nicotine replacement, varenicline) as prescribed today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "o": [
+        "Yes",
+        "No",
+        "Not prescribed"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "E"
+      ],
+      "w": 25,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": [
+        "Not prescribed"
+      ]
+    },
+    {
+      "i": "AT-Q133-04",
+      "q": "Q133",
+      "c": "Lifestyle: Substance use",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Counselling and support",
+      "t": "How many counselling or support contacts (quitline, group, clinic, buddy) did you have this week?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        139,
+        3
+      ],
+      "o": [
+        "0",
+        "1",
+        "2",
+        "3+"
+      ],
+      "rt": [
+        "N",
+        "E",
+        "E",
+        "E"
+      ],
+      "w": 25,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q133-05",
+      "q": "Q133",
+      "c": "Lifestyle: Substance use",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Craving",
+      "t": "How strong was your craving today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        138,
+        3
+      ],
+      "o": [
+        "None",
+        "Mild",
+        "Strong",
+        "Very strong"
+      ],
+      "rt": [
+        "E",
+        "E",
+        "N",
+        "N"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q133-06",
+      "q": "Q133",
+      "c": "Lifestyle: Substance use",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Smoke-free days",
+      "t": "How many days in a row have you been smoke-free?",
+      "P": "M",
+      "ty": "Number (days)",
+      "m": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "o": null,
+      "u": "days",
+      "n": null,
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q137-01",
+      "q": "Q137",
+      "c": "Lifestyle: Substance use",
+      "s": "Liver / Brain",
+      "a": "Alcohol drinks",
+      "t": "How many alcoholic drinks did you have today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        176,
+        3
+      ],
+      "o": [
+        "None",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5+"
+      ],
+      "rt": [
+        "E",
+        "E",
+        "G",
+        "N",
+        "N",
+        "N"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q137-02",
+      "q": "Q137",
+      "c": "Lifestyle: Substance use",
+      "s": "Liver / Brain",
+      "a": "Support",
+      "t": "Do you need support to cut down, from family, friends or a doctor?",
+      "P": "E",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        177,
+        3
+      ],
+      "o": [
+        "No, I am managing",
+        "Talk to family or friends",
+        "Talk to a doctor or counsellor",
+        "Already getting support"
+      ],
+      "rt": [
+        "E",
+        "G",
+        "G",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": [],
+      "dep": [
+        "AT-Q137-01",
+        [
+          "3",
+          "4",
+          "5+"
+        ]
+      ]
+    },
+    {
+      "i": "AT-Q137-03",
+      "q": "Q137",
+      "c": "Lifestyle: Substance use",
+      "s": "Liver / Brain",
+      "a": "Weekly limit",
+      "t": "Did you keep within your weekly drink limit?",
+      "P": "W",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        97,
+        3
+      ],
+      "o": [
+        "Yes",
+        "No",
+        "No limit set"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "N"
+      ],
+      "w": 50,
+      "f": 1,
+      "rq": 3,
+      "wn": 4,
+      "na": []
+    },
+    {
+      "i": "AT-Q137-04",
+      "q": "Q137",
+      "c": "Lifestyle: Substance use",
+      "s": "Liver / Brain",
+      "a": "Triggers",
+      "t": "What triggered your drinking today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        9,
+        3
+      ],
+      "o": [
+        "Stress",
+        "Social event",
+        "Boredom",
+        "Habit",
+        "Loneliness",
+        "Other"
+      ],
+      "rt": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": [],
+      "dep": [
+        "AT-Q137-01",
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5+"
+        ]
+      ]
+    },
+    {
+      "i": "AT-Q137-05",
+      "q": "Q137",
+      "c": "Lifestyle: Substance use",
+      "s": "Liver / Brain",
+      "a": "Withdrawal signs",
+      "t": "Do you get shakes, sweats or anxiety on days you do not drink?",
+      "P": "E",
+      "ty": "Yes / No",
+      "m": [
+        10,
+        11,
+        178,
+        9
+      ],
+      "o": [
+        "Yes",
+        "No"
+      ],
+      "rt": [
+        "N",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": []
+    },
+    {
+      "i": "AT-Q167-01",
+      "q": "Q167",
+      "c": "Environment & preventive care",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Air quality check",
+      "t": "Did you check today's air quality (AQI)?",
+      "P": "D",
+      "ty": "Yes / No",
+      "m": [
+        4,
+        1,
+        25,
+        3
+      ],
+      "o": [
+        "Yes",
+        "No"
+      ],
+      "rt": [
+        "E",
+        "N"
+      ],
+      "w": 25,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q167-02",
+      "q": "Q167",
+      "c": "Environment & preventive care",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Air purifier",
+      "t": "Did you use your air purifier or keep windows closed on a poor-air day?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        17,
+        1,
+        208,
+        3
+      ],
+      "o": [
+        "Yes",
+        "No",
+        "Air was good",
+        "No purifier"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "E",
+        "N"
+      ],
+      "w": 25,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q167-03",
+      "q": "Q167",
+      "c": "Environment & preventive care",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Busy roads",
+      "t": "Did you avoid busy roads (by route or timing) today?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        209,
+        3
+      ],
+      "o": [
+        "Yes",
+        "No",
+        "Not applicable"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "E"
+      ],
+      "w": 25,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": [
+        "Not applicable"
+      ]
+    },
+    {
+      "i": "AT-Q167-04",
+      "q": "Q167",
+      "c": "Environment & preventive care",
+      "s": "Respiratory / Cardiovascular",
+      "a": "Outdoor exercise",
+      "t": "Did you avoid hard outdoor exercise when the air was poor?",
+      "P": "D",
+      "ty": "Single choice",
+      "m": [
+        4,
+        1,
+        208,
+        3
+      ],
+      "o": [
+        "Yes",
+        "No",
+        "Air was good"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "E"
+      ],
+      "w": 25,
+      "f": 1,
+      "rq": 21,
+      "wn": 30,
+      "na": []
+    },
+    {
+      "i": "AT-Q177-01",
+      "q": "Q177",
+      "c": "Environment & preventive care",
+      "s": "Immune",
+      "a": "Vaccine review",
+      "t": "Have you reviewed your vaccine schedule with a doctor or pharmacist?",
+      "P": "E",
+      "ty": "Single choice",
+      "m": [
+        21,
+        22,
+        23,
+        9
+      ],
+      "o": [
+        "Not yet",
+        "Booked",
+        "Done"
+      ],
+      "rt": [
+        "N",
+        "G",
+        "E"
+      ],
+      "w": 50,
+      "f": 2,
+      "rq": 1,
+      "wn": 1,
+      "na": []
+    },
+    {
+      "i": "AT-Q177-02",
+      "q": "Q177",
+      "c": "Environment & preventive care",
+      "s": "Immune",
+      "a": "Vaccines up to date",
+      "t": "Which vaccines are up to date (flu, COVID-19, pneumococcal, shingles, tetanus)?",
+      "P": "E",
+      "ty": "Single choice",
+      "m": [
+        0,
+        1,
+        33,
+        3
+      ],
+      "o": [
+        "All up to date",
+        "Some due",
+        "Not sure"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "N"
+      ],
+      "w": 50,
+      "f": 2,
+      "rq": 1,
+      "wn": 1,
+      "na": []
+    },
+    {
+      "i": "AT-Q177-03",
+      "q": "Q177",
+      "c": "Environment & preventive care",
+      "s": "Immune",
+      "a": "Booking",
+      "t": "Have you booked your due vaccines?",
+      "P": "E",
+      "ty": "Single choice",
+      "m": [
+        21,
+        22,
+        23,
+        9
+      ],
+      "o": [
+        "Not due",
+        "Not yet",
+        "Booked",
+        "Done"
+      ],
+      "rt": [
+        "E",
+        "N",
+        "G",
+        "E"
+      ],
+      "w": 0,
+      "f": 0,
+      "rq": null,
+      "wn": null,
+      "na": [],
+      "dep": [
+        "AT-Q177-02",
+        [
+          "Some due",
+          "Not sure"
+        ]
+      ]
+    }
+  ],
+  "msgs": [
+    "Brilliant. Small wins like this add up.",
+    "Good. You are close. One small step more gets you to Excellent.",
+    "Needs action. Aim for: 0 or 1. Pick one small change you can make today.",
+    "Logged. Thank you; every entry builds your trend.",
+    "You're right on track. Keep it going!",
+    "Needs action. Aim for: 5, 6 or 7. Pick one small change you can make this week.",
+    "Excellent! Taking your medicines as prescribed is one of the strongest things you can do.",
+    "Good. Keep it consistent.",
+    "Needs action. Missed doses add up. Try a daily reminder or a pill organiser, and ask your pharmacist if you struggle.",
+    "Logged.",
+    "No warning signs. Brilliant. Stay alert and keep logging.",
+    "Noted. Keep an eye on this and act if it gets worse.",
+    "Needs action. Seek medical advice promptly. Log again once you have acted.",
+    "Weekly target reached (Weekly total 150+ min). Outstanding!",
+    "Almost there. Keep going this week.",
+    "Logged. Keep adding to your weekly total.",
+    "Logged. Your weekly total counts toward the target (Weekly total 150+ min).",
+    "That's exactly the kind of consistency that adds Life-days.",
+    "Needs action. Aim for: 1, 2, 3 or 4+. Pick one small change you can make this week.",
+    "Needs action. Aim for: Not at all or Slightly. Pick one small change you can make this month.",
+    "Needs action. Stop exercising and seek medical advice promptly. Log again once you have acted.",
+    "Done. That is a real step toward more Life-days. Well done!",
+    "Good. You're on your way. Complete the next step to finish this mission.",
+    "Needs action. Book it this week and tick it off. You've got this.",
+    "Needs action. Aim for: Calm or Mild. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes. Pick one small change you can make today.",
+    "Needs action. Aim for: 7\u20138 or 9+. Pick one small change you can make today.",
+    "Needs action. Aim for: Always or Mostly. Pick one small change you can make today.",
+    "Needs action. Aim for: 0. Pick one small change you can make this week.",
+    "Needs action. Aim for: 0. Pick one small change you can make today.",
+    "Needs action. Aim for: 5\u201310, 10\u201320 or 20+. Pick one small change you can make today.",
+    "Needs action. Aim for: 0 or 1. Pick one small change you can make this week.",
+    "Needs action. Aim for: Already have help or Want help. Pick one small change you can make today.",
+    "Needs action. Aim for: All up to date. Pick one small change you can make this week.",
+    "Needs action. Aim for: 0. Pick one small change you can make this month.",
+    "Needs action. Aim for: 2, 3 or 4+. Pick one small change you can make this week.",
+    "Needs action. Aim for: 4 or 5+. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes, I track it. Pick one small change you can make this month.",
+    "Needs action. Follow your doctor's protein advice. Log again once you have acted.",
+    "Needs action. Aim for: 3, 4, 5, 6 or 7. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes, easily or With effort. Pick one small change you can make this month.",
+    "Needs action. Aim for: 4, 5, 6 or 7. Pick one small change you can make this week.",
+    "Needs action. Aim for: 2 or 3+. Pick one small change you can make today.",
+    "Needs action. Aim for: Supplement, Sunlight, Both or Not advised. Pick one small change you can make today.",
+    "Needs action. Aim for: 2, 3, 4+ or Not advised. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes, easily or Yes, with effort. Pick one small change you can make this month.",
+    "Needs action. Aim for: 3 or 4+. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or Stayed indoors. Pick one small change you can make today.",
+    "Needs action. Aim for: No. Pick one small change you can make today.",
+    "Needs action. Get it checked by a dermatologist. Log again once you have acted.",
+    "Needs action. Aim for: Yes, Mostly or Not applicable. Pick one small change you can make today.",
+    "Needs action. Aim for: 3 or 4+. Pick one small change you can make today.",
+    "Needs action. Aim for: Under 1 week, 1\u20132 weeks or No wound. Pick one small change you can make this week.",
+    "Needs action. Ask a doctor to check B12 and thyroid. Log again once you have acted.",
+    "Needs action. Aim for: Yes or Not needed. Pick one small change you can make today.",
+    "Needs action. Aim for: No, Yes, booked or Yes, done. Pick one small change you can make this week.",
+    "Needs action. Seek urgent eye care. Log again once you have acted.",
+    "Needs action. Aim for: Yes, all day or Not prescribed. Pick one small change you can make today.",
+    "Needs action. Aim for: No or Yes, wore protection. Pick one small change you can make today.",
+    "Needs action. Aim for: 0, <1 or 1\u20132. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Not prescribed. Pick one small change you can make today.",
+    "Needs action. Seek emergency care. Log again once you have acted.",
+    "Needs action. Aim for: Normal or Reduced. Pick one small change you can make this month.",
+    "Needs action. Aim for: Yes, both. Pick one small change you can make today.",
+    "Needs action. Aim for: 3+. Pick one small change you can make today.",
+    "Needs action. Aim for: 0 or 1\u20132. Pick one small change you can make this week.",
+    "Needs action. Aim for: 0, 1 or 2. Pick one small change you can make today.",
+    "Needs action. Aim for: 5\u20136 or 7+. Pick one small change you can make today.",
+    "Excellent! You are at target (30+ min). Keep it up!",
+    "Good. You are close to target (30+ min). Keep going.",
+    "Needs action. Your target is 30+ min. Review your mission and talk to your doctor if it stays off target.",
+    "Needs action. Book a dental visit soon. Log again once you have acted.",
+    "Needs action. Aim for: 7\u20138 or 8\u20139. Pick one small change you can make today.",
+    "Needs action. Aim for: 0, 1 or 2. Pick one small change you can make this week.",
+    "Needs action. Aim for: 0, 1\u20132 or Not applicable. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or Mostly. Pick one small change you can make today.",
+    "Needs action. Aim for: 0 or 1. Pick one small change you can make this month.",
+    "Needs action. Seek medical advice promptly (treatment works best in the first 3 days). Log again once you have acted.",
+    "Needs action. Aim for: Fully or Partly. Pick one small change you can make today.",
+    "Needs action. Aim for: Very or Somewhat. Pick one small change you can make today.",
+    "Needs action. See a doctor promptly. Log again once you have acted.",
+    "Needs action. Aim for: Not at all or A little. Pick one small change you can make this week.",
+    "Needs action. See a neurologist soon. Log again once you have acted.",
+    "Needs action. Aim for: 4\u20135 or 6+. Pick one small change you can make today.",
+    "Needs action. Call emergency services immediately. Log again once you have acted.",
+    "Needs action. Aim for: Yes or No limit set. Pick one small change you can make today.",
+    "Needs action. Contact your doctor the same day (also if weight rises about 1 kg in a day or 2 kg in a week). Log again once you have acted.",
+    "Needs action. Contact your doctor the same day. Log again once you have acted.",
+    "Needs action. Aim for: 3, 4+ or Not advised. Pick one small change you can make this week.",
+    "Needs action. Treat with fast sugar and tell your doctor. Log again once you have acted.",
+    "Needs action. Aim for: 0 or 1\u20133. Pick one small change you can make this week.",
+    "Needs action. Aim for: None. Pick one small change you can make today.",
+    "Needs action. Tell your doctor promptly. Log again once you have acted.",
+    "Needs action. Seek emergency eye care. Log again once you have acted.",
+    "Needs action. Aim for: Yes, both or One only. Pick one small change you can make today.",
+    "Needs action. See your eye specialist promptly. Log again once you have acted.",
+    "Needs action. Aim for: Yes, all day. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes. Pick one small change you can make this week.",
+    "Needs action. Aim for: 15\u201330, 30\u201360 or 60+. Pick one small change you can make today.",
+    "Needs action. Aim for: Better or Same. Pick one small change you can make this month.",
+    "Needs action. Aim for: Yes or Not on levothyroxine. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes, twice. Pick one small change you can make today.",
+    "Needs action. See a doctor early, within 24\u201348 hours. Log again once you have acted.",
+    "Needs action. Aim for: All or Not advised. Pick one small change you can make this week.",
+    "Needs action. Aim for: No. Pick one small change you can make this month.",
+    "Excellent! You are at target (Below 3 mg/L). Keep it up!",
+    "Good. You are close to target (Below 3 mg/L). Keep going.",
+    "Needs action. Your target is Below 3 mg/L. Review your mission and talk to your doctor if it stays off target.",
+    "Needs action. Aim for: 2\u20133 or 4+. Pick one small change you can make today.",
+    "Excellent! You are at target (Below 3). Keep it up!",
+    "Good. You are close to target (Below 3). Keep going.",
+    "Needs action. Your target is Below 3. Review your mission and talk to your doctor if it stays off target.",
+    "Excellent! You are at target (Below 100 mg/dL). Keep it up!",
+    "Good. You are close to target (Below 100 mg/dL). Keep going.",
+    "Needs action. Your target is Below 100 mg/dL. Review your mission and talk to your doctor if it stays off target.",
+    "Needs action. Aim for: 0\u20131 or 2. Pick one small change you can make today.",
+    "Excellent! You are at target (Below 130 mg/dL (lower if high risk)). Keep it up!",
+    "Good. You are close to target (Below 130 mg/dL (lower if high risk)). Keep going.",
+    "Needs action. Your target is Below 130 mg/dL (lower if high risk). Review your mission and talk to your doctor if it stays off target.",
+    "Logged. Thank you; every entry builds your trend. Targets for this measure depend on your sex and doctor; discuss your result with them.",
+    "Excellent! You are at target (Below 150 mg/dL). Keep it up!",
+    "Good. You are close to target (Below 150 mg/dL). Keep going.",
+    "Needs action. Your target is Below 150 mg/dL. Review your mission and talk to your doctor if it stays off target.",
+    "Excellent! You are at target (4.0 or above). Keep it up!",
+    "Good. You are close to target (4.0 or above). Keep going.",
+    "Needs action. Your target is 4.0 or above. Review your mission and talk to your doctor if it stays off target.",
+    "Needs action. Aim for: 10\u201320, 20\u201330 or 30+. Pick one small change you can make today.",
+    "Excellent! You are at target (20 or above). Keep it up!",
+    "Good. You are close to target (20 or above). Keep going.",
+    "Needs action. Your target is 20 or above. Review your mission and talk to your doctor if it stays off target.",
+    "Excellent! You are at target (Below 15). Keep it up!",
+    "Good. You are close to target (Below 15). Keep going.",
+    "Needs action. Your target is Below 15. Review your mission and talk to your doctor if it stays off target.",
+    "Needs action. Aim for: 2, 3 or 4+. Pick one small change you can make today.",
+    "Needs action. Aim for: 1, 2 or 3+. Pick one small change you can make today.",
+    "Needs action. Aim for: 1, 2+ or Not advised. Pick one small change you can make this week.",
+    "Needs action. Aim for: Okay, Good or Very good. Pick one small change you can make today.",
+    "Needs action. Contact a doctor or local crisis helpline now; call emergency services if in immediate danger. Log again once you have acted.",
+    "Needs action. Aim for: None or Mild. Pick one small change you can make today.",
+    "Needs action. Aim for: 1, 2 or 3+. Pick one small change you can make this week.",
+    "Needs action. Aim for: Never or Rarely. Pick one small change you can make this month.",
+    "Needs action. Aim for: 2 or 3+. Pick one small change you can make this week.",
+    "Needs action. Aim for: 3\u20135 or 6+. Pick one small change you can make this month.",
+    "Needs action. Aim for: Fully or Partly. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or Partly. Pick one small change you can make this week.",
+    "Needs action. Aim for: Fairly or Strongly. Pick one small change you can make this month.",
+    "Needs action. Aim for: 3. Pick one small change you can make this month.",
+    "Needs action. Aim for: Fairly or Very. Pick one small change you can make this month.",
+    "Needs action. Aim for: 6. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes. Pick one small change you can make this month.",
+    "Excellent! You are at target (7,000\u20138,000+). Keep it up!",
+    "Good. You are close to target (7,000\u20138,000+). Keep going.",
+    "Needs action. Your target is 7,000\u20138,000+. Review your mission and talk to your doctor if it stays off target.",
+    "Needs action. Aim for: <4, 4\u20136 or 6\u20138. Pick one small change you can make today.",
+    "Needs action. Aim for: 1\u20132, 2\u20134 or 4+. Pick one small change you can make today.",
+    "Needs action. Aim for: 5\u201310 or 10+. Pick one small change you can make today.",
+    "Needs action. Aim for: Somewhat or A lot. Pick one small change you can make this week.",
+    "Needs action. Aim for: 6\u201310 or 10+. Pick one small change you can make this week.",
+    "Needs action. Stop and seek medical advice promptly. Log again once you have acted.",
+    "Needs action. Aim for: All or Most. Pick one small change you can make this week.",
+    "Needs action. Aim for: 1 or 2. Pick one small change you can make this week.",
+    "Needs action. Aim for: 5 or 6+. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Allergic. Pick one small change you can make today.",
+    "Needs action. Aim for: 0, 1, 2 or Not eaten. Pick one small change you can make this week.",
+    "Needs action. Aim for: Always, Mostly or I do not eat red meat. Pick one small change you can make this week.",
+    "Needs action. Aim for: Always, Mostly or I do not eat processed meat. Pick one small change you can make this week.",
+    "Needs action. Aim for: 2 or 3. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or No packaged food. Pick one small change you can make today.",
+    "Needs action. Aim for: Planned. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or I eat fish. Pick one small change you can make this week.",
+    "Needs action. Aim for: 3. Pick one small change you can make today.",
+    "Needs action. Aim for: 1.5\u20132 or 2+. Pick one small change you can make today.",
+    "Needs action. Aim for: 2\u20133 or 3+. Pick one small change you can make today.",
+    "Needs action. Aim for: Olive or other unsaturated oil. Pick one small change you can make today.",
+    "Needs action. See a doctor or dentist promptly. Log again once you have acted.",
+    "Needs action. Aim for: Yes or No smoky places nearby. Pick one small change you can make today.",
+    "Needs action. Aim for: None or 1. Pick one small change you can make today.",
+    "Needs action. Aim for: No, I am managing or Already getting support. Pick one small change you can make this week.",
+    "Needs action. Do not stop suddenly; see a doctor for safe advice. Log again once you have acted.",
+    "Needs action. Aim for: None, 1, 2, 3 or 4. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Did not drink. Pick one small change you can make today.",
+    "Needs action. Aim for: Already getting help or Want help. Pick one small change you can make this week.",
+    "Needs action. Aim for: No or Mild. Pick one small change you can make this week.",
+    "Needs action. Aim for: None or Mild. Pick one small change you can make this week.",
+    "Needs action. Aim for: No or Yes, as prescribed. Pick one small change you can make today.",
+    "Needs action. Do not stop suddenly; ask your doctor for a tapering plan. Log again once you have acted.",
+    "Needs action. Aim for: 0, 1, 2 or 3. Pick one small change you can make today.",
+    "Needs action. Aim for: None or Before midday. Pick one small change you can make today.",
+    "Needs action. Stop the painkiller and see a doctor promptly. Log again once you have acted.",
+    "Needs action. Do not drive when drowsy; see a doctor. Log again once you have acted.",
+    "Needs action. Aim for: Not at all or A little. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or No caffeine. Pick one small change you can make today.",
+    "Needs action. Aim for: <15 min or 15\u201330 min. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Partly. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Not on shift. Pick one small change you can make today.",
+    "Needs action. Aim for: 20\u201330 or 30+. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or No alcohol. Pick one small change you can make today.",
+    "Needs action. Aim for: None, <20 min or 20\u201330 min. Pick one small change you can make today.",
+    "Needs action. Aim for: No or A little. Pick one small change you can make today.",
+    "Needs action. Aim for: 10\u201319 or 20+. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or No negative thoughts. Pick one small change you can make today.",
+    "Needs action. Aim for: Some or A lot. Pick one small change you can make this month.",
+    "Needs action. Aim for: <40 or 40\u201348. Pick one small change you can make this week.",
+    "Needs action. Aim for: Not at all or Once or twice. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Was not angry. Pick one small change you can make today.",
+    "Needs action. Aim for: Not needed, Considering, Booked or Started. Pick one small change you can make this week.",
+    "Needs action. Step away and talk to a counsellor or doctor. Log again once you have acted.",
+    "Needs action. Aim for: <1, 1\u20132 or 2\u20133. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Air was good. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Not applicable. Pick one small change you can make today.",
+    "Needs action. Aim for: Clean (LPG, electric, induction, biogas). Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or No hazard exposure today. Pick one small change you can make today.",
+    "Needs action. Aim for: None noticed or Reported. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or Did not use headphones. Pick one small change you can make today.",
+    "Needs action. Rest your ears and see a doctor if it lasts over a day. Log again once you have acted.",
+    "Needs action. Aim for: No. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or Not outdoors that long. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes, every trip or No car trips. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or No passengers. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Did not drive. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes, every ride or No rides. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes or Not applicable. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or No pillion. Pick one small change you can make today.",
+    "Needs action. Aim for: All up to date or Not applicable. Pick one small change you can make this week.",
+    "Needs action. Aim for: Yes or Not on medicines. Pick one small change you can make today.",
+    "Needs action. Aim for: 0 or Not on medicines. Pick one small change you can make this week.",
+    "Needs action. Aim for: 10\u201320 or 20+. Pick one small change you can make today.",
+    "Needs action. Aim for: Yes, without hands or Yes, using hands or support. Pick one small change you can make this month.",
+    "Needs action. Aim for: 1 or 2+. Pick one small change you can make this week.",
+    "Needs action. Aim for: Never or Sometimes. Pick one small change you can make this month.",
+    "Needs action. Aim for: 2 or 3. Pick one small change you can make this week.",
+    "Needs action. Aim for: Mostly or Fully. Pick one small change you can make this month."
+  ],
+  "qs": {
+    "Q002": {
+      "q": "Do you get breathless climbing two flights of stairs?",
+      "d": 186.64
+    },
+    "Q011": {
+      "q": "Do you find it hard to walk 1 km at a steady pace?",
+      "d": 128.93
+    },
+    "Q030": {
+      "q": "What is your waist circumference?",
+      "d": 108.61
+    },
+    "Q035": {
+      "q": "How many hours do you usually sleep?",
+      "d": 103.82
+    },
+    "Q040": {
+      "q": "What is your BMI?",
+      "d": 184.62
+    },
+    "Q091": {
+      "q": "Have you felt down or lost interest in things for 2+ weeks recently?",
+      "d": 240.66
+    },
+    "Q093": {
+      "q": "Do you feel lonely?",
+      "d": 180.5
+    },
+    "Q101": {
+      "q": "How many minutes of moderate or vigorous exercise do you do per week?",
+      "d": 663.74
+    },
+    "Q133": {
+      "q": "What is your smoking status?",
+      "d": 2262.75
+    },
+    "Q137": {
+      "q": "How many alcoholic drinks do you have per week?",
+      "d": 1241.28
+    },
+    "Q167": {
+      "q": "How would you rate outdoor air pollution where you live or work?",
+      "d": 181.02
+    },
+    "Q177": {
+      "q": "Are you up to date with recommended vaccines (flu, COVID, pneumococcal, shingles, tetanus)?",
+      "d": 197.83
+    }
+  }
+}

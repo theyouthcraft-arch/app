@@ -7,8 +7,11 @@ import { DashboardView } from "./components/DashboardView";
 import { UploadReviewView } from "./components/UploadReviewView";
 import { ManualEntryView } from "./components/ManualEntryView";
 import { AccountView } from "./components/AccountView";
+import { QuickScreenView } from "./components/QuickScreenView";
+import { MissionsView } from "./components/MissionsView";
+import { DoneDustedView } from "./components/DoneDustedView";
 
-type Tab = "dashboard" | "upload" | "manual" | "account";
+type Tab = "dashboard" | "quick-screen" | "missions" | "done" | "upload" | "manual" | "account";
 
 export default function App() {
   const qc = useQueryClient();
@@ -89,10 +92,13 @@ export default function App() {
               </span>
               YouthCraft
             </button>
-            <nav className="flex items-center gap-1">
+            <nav className="flex items-center gap-1 overflow-x-auto">
               {(
                 [
-                  ["dashboard", "Dashboard"],
+                  ["dashboard", "Scorecard"],
+                  ["quick-screen", "Quick Screen"],
+                  ["missions", "Missions"],
+                  ["done", "Done & Dusted"],
                   ["upload", "Upload Report"],
                   ["manual", "Manual Entry"],
                 ] as [Tab, string][]
@@ -101,10 +107,10 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => navigate(id)}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
                     tab === id
-                      ? "bg-brand-50 text-brand-800"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                      ? "bg-yc-mint text-brand-800"
+                      : "text-yc-muted hover:text-yc-ink hover:bg-slate-100"
                   }`}
                 >
                   {label}
@@ -128,6 +134,9 @@ export default function App() {
 
       <main>
         {tab === "dashboard" && <DashboardView onNavigate={navigate} />}
+        {tab === "quick-screen" && <QuickScreenView onOpenMissions={() => navigate("missions")} />}
+        {tab === "missions" && <MissionsView />}
+        {tab === "done" && <DoneDustedView />}
         {tab === "upload" && (
           <UploadReviewView
             initialReportId={selectedReportId}
