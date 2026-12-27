@@ -1,0 +1,10 @@
+name = "youthcraft-core"
+version = "1.0.0"
+defaultTargets = ["youthcraft-core"]
+
+[[lean_lib]]
+name = "YouthCraft"
+
+[[lean_exe]]
+name = "youthcraft-core"
+root = "Main"
