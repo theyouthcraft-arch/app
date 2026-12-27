@@ -1,0 +1,31 @@
+{
+  "version": "2026.12-v1",
+  "groups": [
+    {"id": "activity", "name": "Activity & Steps", "default_enabled": true},
+    {"id": "sleep", "name": "Sleep", "default_enabled": true},
+    {"id": "heart", "name": "Heart & Recovery", "default_enabled": true},
+    {"id": "body", "name": "Body Composition", "default_enabled": true},
+    {"id": "vitals", "name": "Vitals & Longevity", "default_enabled": true}
+  ],
+  "metrics": [
+    {"id": "steps_daily", "name": "Daily Steps", "group": "activity", "unit": "count", "hc_record": "Steps", "mission_action": "AT-Q011-02", "tier": 1},
+    {"id": "active_calories_daily", "name": "Active Calories", "group": "activity", "unit": "kcal", "hc_record": "ActiveCaloriesBurned", "mission_action": null, "tier": 1},
+    {"id": "distance_m_daily", "name": "Distance", "group": "activity", "unit": "m", "hc_record": "Distance", "mission_action": null, "tier": 1},
+    {"id": "exercise_minutes_daily", "name": "Exercise Minutes", "group": "activity", "unit": "min", "hc_record": "ExerciseSession", "mission_action": "AT-Q002-01", "tier": 1},
+    {"id": "sleep_duration_min", "name": "Sleep Duration", "group": "sleep", "unit": "min", "hc_record": "SleepSession", "mission_action": "AT-Q035-02", "tier": 1},
+    {"id": "sleep_bedtime_hour", "name": "Bedtime (Hour)", "group": "sleep", "unit": "h", "hc_record": "SleepSession", "mission_action": "AT-Q035-03", "tier": 1},
+    {"id": "resting_hr_bpm", "name": "Resting Heart Rate", "group": "heart", "unit": "bpm", "hc_record": "RestingHeartRate", "mission_action": null, "tier": 1},
+    {"id": "hr_bpm", "name": "Heart Rate", "group": "heart", "unit": "bpm", "hc_record": "HeartRate", "mission_action": null, "tier": 1},
+    {"id": "hrv_rmssd_ms", "name": "HRV (RMSSD)", "group": "heart", "unit": "ms", "hc_record": "HeartRateVariabilityRmssd", "mission_action": null, "tier": 1},
+    {"id": "weight_kg", "name": "Weight", "group": "body", "unit": "kg", "hc_record": "Weight", "mission_action": null, "tier": 1},
+    {"id": "height_cm", "name": "Height", "group": "body", "unit": "cm", "hc_record": "Height", "mission_action": null, "tier": 1},
+    {"id": "body_fat_pct", "name": "Body Fat", "group": "body", "unit": "%", "hc_record": "BodyFat", "mission_action": null, "tier": 2},
+    {"id": "lean_body_mass_kg", "name": "Lean Body Mass", "group": "body", "unit": "kg", "hc_record": "LeanBodyMass", "mission_action": null, "tier": 2},
+    {"id": "vo2max", "name": "VO2 Max", "group": "vitals", "unit": "mL/kg/min", "hc_record": "Vo2Max", "mission_action": null, "tier": 2},
+    {"id": "bp_systolic_mmhg", "name": "Systolic Blood Pressure", "group": "vitals", "unit": "mmHg", "hc_record": "BloodPressure", "mission_action": null, "tier": 2},
+    {"id": "bp_diastolic_mmhg", "name": "Diastolic Blood Pressure", "group": "vitals", "unit": "mmHg", "hc_record": "BloodPressure", "mission_action": null, "tier": 2},
+    {"id": "spo2_pct", "name": "SpO2", "group": "vitals", "unit": "%", "hc_record": "OxygenSaturation", "mission_action": null, "tier": 2},
+    {"id": "respiratory_rate_bpm", "name": "Respiratory Rate", "group": "vitals", "unit": "breaths/min", "hc_record": "RespiratoryRate", "mission_action": null, "tier": 2},
+    {"id": "blood_glucose_mgdl", "name": "Blood Glucose (Device)", "group": "vitals", "unit": "mg/dL", "hc_record": "BloodGlucose", "mission_action": null, "tier": 2}
+  ]
+}

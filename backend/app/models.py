@@ -253,3 +253,32 @@ class MissionState(Base):
     state: Mapped[str] = mapped_column(String(16))  # claimed | skipped
     claimed_days: Mapped[str] = mapped_column(String(24), default="0")
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+# --- Wearable Sync (Android Health Connect & future cloud providers) ---
+
+
+class WearableConnection(Base):
+    __tablename__ = "wearable_connections"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(32), default="health_connect")
+    device_label: Mapped[str] = mapped_column(String(120), default="Android Phone")
+    status: Mapped[str] = mapped_column(String(24), default="active")  # active | revoked
+    settings: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime)
+    last_record_count: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class WearableSyncCursor(Base):
+    __tablename__ = "wearable_sync_cursors"
+    __table_args__ = (UniqueConstraint("connection_id", "record_type", name="uq_wearable_cursor"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    connection_id: Mapped[str] = mapped_column(ForeignKey("wearable_connections.id", ondelete="CASCADE"), index=True)
+    record_type: Mapped[str] = mapped_column(String(64))
+    change_token: Mapped[str] = mapped_column(Text)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)

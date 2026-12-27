@@ -271,3 +271,95 @@ def test_blood_count_unit_parsing():
         _, val, raw_unit, _ = parsed
         assert val == exp_val
         assert canonicalize_unit(raw_unit) == exp_unit, f"{line} -> {raw_unit!r}"
+
+
+def test_wearable_health_connect_sync_dedup_settings_and_edit(client: TestClient):
+    tok = _signup(client, "watch@example.com")
+    headers = {"Authorization": f"Bearer {tok}"}
+
+    # 1. Authorize Android Health Connect connection
+    auth = client.post(
+        "/api/v1/connections/health_connect/authorize",
+        headers=headers,
+        json={"device_label": "Pixel Watch 3"},
+    )
+    assert auth.status_code == 201, auth.text
+    conn_id = auth.json()["id"]
+
+    # 2. Sync steps + sleep records (plus a duplicate)
+    payload = {
+        "connection_id": conn_id,
+        "records": [
+            {
+                "metric_id": "steps_daily",
+                "value": "8420",
+                "unit": "count",
+                "source_name": "com.google.android.apps.fitness",
+                "effective_start_datetime": "2026-12-27T00:00:00+05:30",
+                "effective_end_datetime": "2026-12-27T23:59:59+05:30",
+            },
+            {
+                "metric_id": "sleep_duration_min",
+                "value": "455",
+                "unit": "min",
+                "source_name": "com.sec.android.app.shealth",
+                "effective_start_datetime": "2026-12-26T23:10:00+05:30",
+                "effective_end_datetime": "2026-12-27T06:45:00+05:30",
+            },
+        ],
+        "cursors": {"Steps": "tok-steps-1", "SleepSession": "tok-sleep-1"},
+    }
+    s1 = client.post("/api/v1/wearables/sync", headers=headers, json=payload)
+    assert s1.status_code == 200, s1.text
+    assert s1.json()["inserted"] == 2
+    assert s1.json()["mission_updates"] == 2
+
+    # Repeat sync -> deduped cleanly
+    s2 = client.post("/api/v1/wearables/sync", headers=headers, json=payload)
+    assert s2.status_code == 200
+    assert s2.json()["inserted"] == 0
+    assert s2.json()["deduped"] == 2
+
+    # 3. View synced observations & edit via immutable correction
+    obs = client.get("/api/v1/wearables/observations", headers=headers).json()
+    assert len(obs) == 2
+    steps_obs = next(o for o in obs if o["metric_id"] == "steps_daily")
+    corr = client.post(
+        f"/api/v1/observations/{steps_obs['id']}/correction",
+        headers=headers,
+        json={"value": "9100", "reason": "Adjusted for treadmill walk"},
+    )
+    assert corr.status_code == 201, corr.text
+    assert corr.json()["revision"] == 2
+
+    # 4. Disable heart group in settings & confirm heart records are skipped
+    upd = client.patch(
+        f"/api/v1/connections/{conn_id}/settings",
+        headers=headers,
+        json={"enabled_groups": {"heart": False}, "auto_fill_missions": False},
+    )
+    assert upd.status_code == 200
+    s3 = client.post(
+        "/api/v1/wearables/sync",
+        headers=headers,
+        json={
+            "connection_id": conn_id,
+            "records": [
+                {
+                    "metric_id": "resting_hr_bpm",
+                    "value": "58",
+                    "unit": "bpm",
+                    "source_name": "com.sec.android.app.shealth",
+                    "effective_start_datetime": "2026-12-27T06:00:00+05:30",
+                }
+            ],
+        },
+    )
+    assert s3.status_code == 200
+    assert s3.json()["skipped_disabled"] == 1
+    assert s3.json()["inserted"] == 0
+
+    # 5. Revoke connection
+    rev = client.delete(f"/api/v1/connections/{conn_id}", headers=headers)
+    assert rev.status_code == 200
+    assert rev.json()["status"] == "revoked"

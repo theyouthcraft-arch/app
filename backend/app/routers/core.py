@@ -118,9 +118,12 @@ def correct_observation(
     unit_str = body.unit_source.strip() if body.unit_source is not None else prev.unit_source
     dt = _parse_iso(body.effective_start_datetime) if body.effective_start_datetime else _parse_iso(prev.effective_start_datetime)
 
-    norm_v, norm_u, err = normalize_value(prev.metric_id, unit_str, value_str)
-    if err:
-        raise HTTPException(status_code=400, detail=f"Invalid value or unit ({err})")
+    if prev.source_type == "wearable":
+        norm_v, norm_u = value_str, unit_str
+    else:
+        norm_v, norm_u, err = normalize_value(prev.metric_id, unit_str, value_str)
+        if err:
+            raise HTTPException(status_code=400, detail=f"Invalid value or unit ({err})")
 
     # Immutable revision: append a new row superseding the previous observation.
     rev = Observation(
