@@ -134,6 +134,13 @@ cd backend && PYTHONPATH=. .venv/bin/pytest -q && cd ..
 
 # 3. Frontend typecheck & production build
 npm run build
+
+# 4. Browser E2E tests (Playwright — first time: install Chromium)
+npm install -D @playwright/test && npx playwright install chromium
+npm run test:e2e
+
+# Run read-only smoke tests against the live deployment
+BASE_URL=https://theyouthcraft-app.vercel.app npm run test:e2e
 ```
 
 ---

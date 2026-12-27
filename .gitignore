@@ -21,6 +21,8 @@ dist/
 .turbo/
 *.tsbuildinfo
 apps/web/.env.local
+playwright-report/
+test-results/
 
 # Lean
 core-lean/.lake/
@@ -31,3 +33,8 @@ core-lean/build/
 .idea/
 .vscode/
 *.swp
+.neon
+.env.local
+playwright-report/
+test-results/
+backend/.env.render

@@ -8,6 +8,11 @@
   "scripts": {
     "dev": "npm --workspace @youthcraft/web run dev",
     "build": "npm --workspace @youthcraft/core run build && npm --workspace @youthcraft/web run build",
-    "typecheck": "npm --workspace @youthcraft/core run typecheck && npm --workspace @youthcraft/web run typecheck"
+    "typecheck": "npm --workspace @youthcraft/core run typecheck && npm --workspace @youthcraft/web run typecheck",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@neon/config": "^1.20.0",
+    "@neon/env": "^2.2.1"
   }
 }
