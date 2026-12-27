@@ -1,0 +1,33 @@
+# Personal health reports / reference material are never committed (PHI).
+References/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+
+# Local runtime data (SQLite DB, encrypted blob storage, keys)
+backend/data/
+backend/.env
+*.db
+*.db-journal
+
+# Node
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+apps/web/.env.local
+
+# Lean
+core-lean/.lake/
+core-lean/build/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

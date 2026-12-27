@@ -1,0 +1,404 @@
+{
+  "version": "2026.12-v1",
+  "notice": "v1 activated subset of the 989-biomarker master catalog (top Indian preventive lab panel). Ranges, critical thresholds and insight copy are PENDING CLINICAL REVIEW and must be signed off before public launch (RFC section 6).",
+  "domains": [
+    {"id": "metabolic", "name": "Metabolic"},
+    {"id": "lipids", "name": "Lipids"},
+    {"id": "liver", "name": "Liver"},
+    {"id": "kidney", "name": "Kidney"},
+    {"id": "blood", "name": "Blood"},
+    {"id": "thyroid", "name": "Thyroid"},
+    {"id": "micronutrients", "name": "Micronutrients"},
+    {"id": "inflammation", "name": "Inflammation"},
+    {"id": "electrolytes", "name": "Electrolytes"}
+  ],
+  "biomarkers": [
+    {
+      "id": "glucose_fasting", "name": "Fasting Glucose", "domain": "metabolic", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "18.016"},
+      "optimal": {"lo": "70", "hi": "90"}, "reference": {"lo": "70", "hi": "99"},
+      "critical": {"lo": "40", "hi": "450"}, "plausible": {"lo": "10", "hi": "2000"},
+      "validity_days": 365, "weight": 3, "diagnostic_only": false,
+      "aliases": ["glucose fasting", "fasting glucose", "fasting blood sugar", "fasting blood sugar glucose", "fasting plasma glucose", "blood sugar fasting", "glucose f", "fbs", "plasma glucose fasting", "glucose fasting plasma", "fasting blood glucose"],
+      "insights": {"optimal": "Fasting glucose is in the optimal range.", "low": "Fasting glucose is below range. Discuss symptoms of low blood sugar with a doctor.", "high": "Fasting glucose is above the optimal target (<90 mg/dL). Review refined-carb intake, activity and sleep; retest with HbA1c."}
+    },
+    {
+      "id": "hba1c", "name": "HbA1c", "domain": "metabolic", "unit": "%",
+      "conversions": {"%": "1"},
+      "optimal": {"lo": "4.0", "hi": "5.4"}, "reference": {"lo": "4.0", "hi": "5.6"},
+      "critical": {"hi": "14"}, "plausible": {"lo": "2", "hi": "20"},
+      "validity_days": 180, "weight": 3, "diagnostic_only": false,
+      "aliases": ["hba1c", "hb a1c", "glycated hemoglobin", "glycated haemoglobin", "glycosylated hemoglobin", "glycosylated haemoglobin", "hba1c glycated hemoglobin", "hba1c glycosylated hemoglobin", "glycosylated hemoglobin hba1c", "glycated hemoglobin hba1c", "hba1c hplc"],
+      "insights": {"optimal": "Strong glycemic control over the past ~90 days.", "low": "HbA1c is unusually low; conditions affecting red cells can lower it.", "high": "HbA1c is above optimal (<5.4%). Sustained higher blood sugar over ~90 days; prioritise fibre, strength training and sleep."}
+    },
+    {
+      "id": "insulin_fasting", "name": "Fasting Insulin", "domain": "metabolic", "unit": "u[IU]/mL",
+      "conversions": {"u[IU]/mL": "1", "m[IU]/L": "1", "pmol/L": "0.1667"},
+      "optimal": {"lo": "2", "hi": "8"}, "reference": {"lo": "2", "hi": "25"},
+      "critical": {}, "plausible": {"lo": "0", "hi": "500"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["insulin fasting", "fasting insulin", "insulin f", "serum insulin fasting"],
+      "insights": {"optimal": "Fasting insulin suggests good insulin sensitivity.", "low": "Fasting insulin is low; interpret alongside glucose.", "high": "Fasting insulin is elevated, an early marker of insulin resistance."}
+    },
+    {
+      "id": "uric_acid", "name": "Uric Acid", "domain": "metabolic", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "umol/L": "0.016812"},
+      "optimal": {"male": {"lo": "3.5", "hi": "6.0"}, "female": {"lo": "2.5", "hi": "5.5"}},
+      "reference": {"male": {"lo": "3.4", "hi": "7.2"}, "female": {"lo": "2.4", "hi": "6.0"}},
+      "critical": {"hi": "13"}, "plausible": {"lo": "0.5", "hi": "30"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["uric acid", "serum uric acid", "uric acid serum"],
+      "insights": {"optimal": "Uric acid is in the optimal range.", "low": "Uric acid is low; usually not concerning.", "high": "Uric acid is elevated. Hydration, limiting fructose/alcohol and weight management help."}
+    },
+    {
+      "id": "cholesterol_total", "name": "Total Cholesterol", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "38.67"},
+      "optimal": {"lo": "100", "hi": "180"}, "reference": {"lo": "100", "hi": "199"},
+      "critical": {}, "plausible": {"lo": "30", "hi": "1000"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["total cholesterol", "cholesterol total", "cholesterol", "serum cholesterol", "cholesterol serum", "cholesterol total serum", "serum total cholesterol"],
+      "insights": {"optimal": "Total cholesterol is in the optimal range.", "low": "Total cholesterol is low.", "high": "Total cholesterol is above desirable (<200 mg/dL). Look at LDL and ApoB for risk."}
+    },
+    {
+      "id": "ldl_c", "name": "LDL Cholesterol", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "38.67"},
+      "optimal": {"lo": "0", "hi": "99"}, "reference": {"lo": "0", "hi": "129"},
+      "critical": {}, "plausible": {"lo": "5", "hi": "800"},
+      "validity_days": 365, "weight": 3, "diagnostic_only": false,
+      "labels": {"high": "Borderline High"},
+      "aliases": ["ldl cholesterol", "cholesterol ldl", "ldl", "ldl c", "ldl cholesterol direct", "serum ldl cholesterol", "ldl cholesterol calculated", "low density lipoprotein", "ldl direct"],
+      "insights": {"optimal": "LDL is at the optimal target (<100 mg/dL).", "low": "LDL is low.", "high": "Above optimal target (<100 mg/dL). Review dietary fibre, saturated fat and ApoB."}
+    },
+    {
+      "id": "hdl_c", "name": "HDL Cholesterol", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "38.67"},
+      "optimal": {"male": {"lo": "50", "hi": "90"}, "female": {"lo": "60", "hi": "100"}},
+      "reference": {"male": {"lo": "40", "hi": "100"}, "female": {"lo": "50", "hi": "110"}},
+      "critical": {}, "plausible": {"lo": "5", "hi": "250"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["hdl cholesterol", "cholesterol hdl", "hdl", "hdl c", "hdl cholesterol direct", "serum hdl cholesterol", "high density lipoprotein", "hdl direct"],
+      "insights": {"optimal": "HDL is in a protective range.", "low": "HDL is low. Aerobic exercise and replacing refined carbs can raise it.", "high": "HDL is very high; extremely high HDL is not always protective."}
+    },
+    {
+      "id": "triglycerides", "name": "Triglycerides", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "88.57"},
+      "optimal": {"lo": "0", "hi": "100"}, "reference": {"lo": "0", "hi": "149"},
+      "critical": {"hi": "1000"}, "plausible": {"lo": "10", "hi": "5000"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["triglycerides", "triglyceride", "serum triglycerides", "triglycerides serum", "tg"],
+      "insights": {"optimal": "Triglycerides are optimal.", "low": "Triglycerides are low.", "high": "Triglycerides are above optimal. Reduce sugar/alcohol and increase activity."}
+    },
+    {
+      "id": "non_hdl_c", "name": "Non-HDL Cholesterol", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "38.67"},
+      "optimal": {"lo": "0", "hi": "129"}, "reference": {"lo": "0", "hi": "159"},
+      "critical": {}, "plausible": {"lo": "10", "hi": "900"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["non hdl cholesterol", "non hdl", "cholesterol non hdl", "non hdl c"],
+      "insights": {"optimal": "Non-HDL cholesterol is optimal.", "low": "Non-HDL cholesterol is low.", "high": "Non-HDL cholesterol is above target (<130 mg/dL)."}
+    },
+    {
+      "id": "vldl_c", "name": "VLDL Cholesterol", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "38.67"},
+      "optimal": {"lo": "5", "hi": "30"}, "reference": {"lo": "5", "hi": "40"},
+      "critical": {}, "plausible": {"lo": "1", "hi": "500"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": true,
+      "aliases": ["vldl cholesterol", "cholesterol vldl", "vldl", "serum vldl cholesterol"],
+      "insights": {"optimal": "VLDL is within range (calculated from triglycerides).", "low": "VLDL is low.", "high": "VLDL is elevated (calculated from triglycerides)."}
+    },
+    {
+      "id": "apob", "name": "Apolipoprotein B", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "g/L": "100"},
+      "optimal": {"lo": "0", "hi": "80"}, "reference": {"lo": "0", "hi": "100"},
+      "critical": {}, "plausible": {"lo": "10", "hi": "400"},
+      "validity_days": 365, "weight": 3, "diagnostic_only": false,
+      "aliases": ["apolipoprotein b", "apo b", "apob", "apolipoprotein b apo b"],
+      "insights": {"optimal": "ApoB (atherogenic particle count) is optimal.", "low": "ApoB is low.", "high": "ApoB is above optimal (<80 mg/dL); the best single marker of atherogenic particles."}
+    },
+    {
+      "id": "lpa", "name": "Lipoprotein(a)", "domain": "lipids", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1"},
+      "optimal": {"lo": "0", "hi": "30"}, "reference": {"lo": "0", "hi": "50"},
+      "critical": {}, "plausible": {"lo": "0", "hi": "500"},
+      "validity_days": 3650, "weight": 1, "diagnostic_only": true,
+      "aliases": ["lipoprotein a", "lp a", "lpa", "lipoprotein little a"],
+      "insights": {"optimal": "Lp(a) is in the low-risk range.", "low": "Lp(a) is low.", "high": "Lp(a) is elevated; largely genetic. Discuss overall cardiovascular risk with a doctor."}
+    },
+    {
+      "id": "alt", "name": "ALT (SGPT)", "domain": "liver", "unit": "U/L",
+      "conversions": {"U/L": "1"},
+      "optimal": {"lo": "7", "hi": "30"}, "reference": {"lo": "0", "hi": "50"},
+      "critical": {"hi": "1000"}, "plausible": {"lo": "1", "hi": "10000"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["alt", "sgpt", "alt sgpt", "sgpt alt", "alanine aminotransferase", "alanine transaminase", "alanine aminotransferase alt sgpt", "alanine aminotransferase alt", "alanine aminotransferase sgpt"],
+      "insights": {"optimal": "ALT is optimal.", "low": "ALT is low.", "high": "ALT is above optimal; often linked to liver fat. Alcohol, sugar and weight are key levers."}
+    },
+    {
+      "id": "ast", "name": "AST (SGOT)", "domain": "liver", "unit": "U/L",
+      "conversions": {"U/L": "1"},
+      "optimal": {"lo": "8", "hi": "30"}, "reference": {"lo": "0", "hi": "50"},
+      "critical": {"hi": "1000"}, "plausible": {"lo": "1", "hi": "10000"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["ast", "sgot", "ast sgot", "sgot ast", "aspartate aminotransferase", "aspartate transaminase", "aspartate aminotransferase ast sgot", "aspartate aminotransferase ast", "aspartate aminotransferase sgot"],
+      "insights": {"optimal": "AST is optimal.", "low": "AST is low.", "high": "AST is elevated; can follow intense exercise or reflect liver stress."}
+    },
+    {
+      "id": "ggt", "name": "GGT", "domain": "liver", "unit": "U/L",
+      "conversions": {"U/L": "1"},
+      "optimal": {"lo": "5", "hi": "30"}, "reference": {"lo": "0", "hi": "55"},
+      "critical": {}, "plausible": {"lo": "1", "hi": "5000"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["ggt", "gamma glutamyl transferase", "gamma glutamyl transpeptidase", "gamma gt", "ggtp", "gamma glutamyl transferase ggt"],
+      "insights": {"optimal": "GGT is optimal.", "low": "GGT is low.", "high": "GGT is elevated; sensitive to alcohol and oxidative stress."}
+    },
+    {
+      "id": "alp", "name": "Alkaline Phosphatase", "domain": "liver", "unit": "U/L",
+      "conversions": {"U/L": "1"},
+      "optimal": {"lo": "40", "hi": "100"}, "reference": {"lo": "30", "hi": "120"},
+      "critical": {}, "plausible": {"lo": "5", "hi": "5000"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["alkaline phosphatase", "alp", "alkaline phosphatase alp", "serum alkaline phosphatase"],
+      "insights": {"optimal": "ALP is optimal.", "low": "ALP is low; can relate to zinc/magnesium status.", "high": "ALP is elevated; relates to liver or bone turnover."}
+    },
+    {
+      "id": "bilirubin_total", "name": "Total Bilirubin", "domain": "liver", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "umol/L": "0.05848"},
+      "optimal": {"lo": "0.2", "hi": "1.0"}, "reference": {"lo": "0.1", "hi": "1.2"},
+      "critical": {"hi": "15"}, "plausible": {"lo": "0", "hi": "50"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["bilirubin total", "total bilirubin", "serum bilirubin total", "bilirubin total serum", "bilirubin t"],
+      "insights": {"optimal": "Bilirubin is optimal.", "low": "Bilirubin is low.", "high": "Bilirubin is elevated; often benign (Gilbert's) but worth reviewing."}
+    },
+    {
+      "id": "albumin", "name": "Albumin", "domain": "liver", "unit": "g/dL",
+      "conversions": {"g/dL": "1", "g/L": "0.1"},
+      "optimal": {"lo": "4.2", "hi": "5.2"}, "reference": {"lo": "3.5", "hi": "5.2"},
+      "critical": {"lo": "1.5"}, "plausible": {"lo": "0.5", "hi": "8"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["albumin", "serum albumin", "albumin serum"],
+      "insights": {"optimal": "Albumin is optimal, a good marker of nutritional status.", "low": "Albumin is low; review protein intake and liver/kidney health.", "high": "Albumin is high; often reflects dehydration."}
+    },
+    {
+      "id": "creatinine", "name": "Creatinine", "domain": "kidney", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "umol/L": "0.01131"},
+      "optimal": {"male": {"lo": "0.7", "hi": "1.1"}, "female": {"lo": "0.5", "hi": "0.9"}},
+      "reference": {"male": {"lo": "0.6", "hi": "1.3"}, "female": {"lo": "0.4", "hi": "1.1"}},
+      "critical": {"hi": "10"}, "plausible": {"lo": "0.1", "hi": "30"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["creatinine", "serum creatinine", "creatinine serum", "s creatinine"],
+      "insights": {"optimal": "Creatinine is optimal.", "low": "Creatinine is low; often reflects lower muscle mass.", "high": "Creatinine is elevated; check hydration and eGFR."}
+    },
+    {
+      "id": "egfr", "name": "eGFR", "domain": "kidney", "unit": "mL/min/{1.73_m2}",
+      "conversions": {"mL/min/{1.73_m2}": "1"},
+      "optimal": {"lo": "90", "hi": "200"}, "reference": {"lo": "60", "hi": "200"},
+      "critical": {"lo": "15"}, "plausible": {"lo": "1", "hi": "250"},
+      "validity_days": 365, "weight": 3, "diagnostic_only": false,
+      "aliases": ["egfr", "estimated glomerular filtration rate", "est glomerular filtration rate", "glomerular filtration rate", "e gfr"],
+      "insights": {"optimal": "Kidney filtration (eGFR) is optimal.", "low": "eGFR is below optimal; kidney function should be monitored.", "high": "eGFR is high."}
+    },
+    {
+      "id": "bun", "name": "Blood Urea Nitrogen", "domain": "kidney", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "2.801"},
+      "optimal": {"lo": "7", "hi": "18"}, "reference": {"lo": "6", "hi": "24"},
+      "critical": {"hi": "100"}, "plausible": {"lo": "1", "hi": "300"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["blood urea nitrogen", "bun", "blood urea nitrogen bun", "urea nitrogen", "serum urea nitrogen"],
+      "insights": {"optimal": "BUN is optimal.", "low": "BUN is low; may reflect low protein intake.", "high": "BUN is elevated; check hydration and protein intake."}
+    },
+    {
+      "id": "hemoglobin", "name": "Hemoglobin", "domain": "blood", "unit": "g/dL",
+      "conversions": {"g/dL": "1", "g/L": "0.1"},
+      "optimal": {"male": {"lo": "14.0", "hi": "16.5"}, "female": {"lo": "12.5", "hi": "15.0"}},
+      "reference": {"male": {"lo": "13.0", "hi": "17.0"}, "female": {"lo": "12.0", "hi": "15.5"}},
+      "critical": {"lo": "6.0", "hi": "20.0"}, "plausible": {"lo": "1", "hi": "30"},
+      "validity_days": 365, "weight": 3, "diagnostic_only": false,
+      "aliases": ["hemoglobin", "haemoglobin", "hb", "hgb", "hemoglobin hb", "haemoglobin hb", "hemoglobin hgb", "hemoglobin blood"],
+      "insights": {"optimal": "Hemoglobin is optimal for oxygen delivery.", "low": "Hemoglobin is low (possible anaemia). Check iron, B12 and folate.", "high": "Hemoglobin is high; can reflect dehydration, smoking or altitude."}
+    },
+    {
+      "id": "wbc", "name": "White Blood Cells", "domain": "blood", "unit": "10*3/uL",
+      "conversions": {"10*3/uL": "1", "10*9/L": "1", "/uL": "0.001"},
+      "optimal": {"lo": "4.0", "hi": "7.5"}, "reference": {"lo": "4.0", "hi": "11.0"},
+      "critical": {"lo": "2.0", "hi": "30.0"}, "plausible": {"lo": "0.1", "hi": "200"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["total leucocyte count", "total leukocyte count", "total leucocytes count", "total leucocytes count wbc", "wbc", "wbc count", "white blood cells", "white blood cell count", "tlc", "total wbc count", "leucocyte count", "total leucocyte count tlc", "total white blood cell count"],
+      "insights": {"optimal": "White cell count is optimal.", "low": "White cell count is low.", "high": "White cell count is elevated; may reflect infection or inflammation."}
+    },
+    {
+      "id": "platelets", "name": "Platelet Count", "domain": "blood", "unit": "10*3/uL",
+      "conversions": {"10*3/uL": "1", "10*9/L": "1", "/uL": "0.001", "10*5/uL": "100"},
+      "optimal": {"lo": "175", "hi": "350"}, "reference": {"lo": "150", "hi": "410"},
+      "critical": {"lo": "20", "hi": "1000"}, "plausible": {"lo": "1", "hi": "3000"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["platelet count", "platelets", "platelet", "plt", "platelet count plt", "total platelet count", "platelets count"],
+      "insights": {"optimal": "Platelets are optimal.", "low": "Platelet count is low.", "high": "Platelet count is high."}
+    },
+    {
+      "id": "rbc", "name": "Red Blood Cells", "domain": "blood", "unit": "10*6/uL",
+      "conversions": {"10*6/uL": "1", "10*12/L": "1"},
+      "optimal": {"male": {"lo": "4.5", "hi": "5.5"}, "female": {"lo": "4.0", "hi": "5.0"}},
+      "reference": {"male": {"lo": "4.5", "hi": "5.9"}, "female": {"lo": "3.8", "hi": "5.2"}},
+      "critical": {}, "plausible": {"lo": "0.5", "hi": "10"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": true,
+      "aliases": ["rbc count", "total rbc", "rbc", "red blood cell count", "red blood cells", "total rbc count", "erythrocyte count", "red cell count"],
+      "insights": {"optimal": "Red cell count is within range.", "low": "Red cell count is low.", "high": "Red cell count is high."}
+    },
+    {
+      "id": "mcv", "name": "MCV", "domain": "blood", "unit": "fL",
+      "conversions": {"fL": "1"},
+      "optimal": {"lo": "85", "hi": "95"}, "reference": {"lo": "80", "hi": "100"},
+      "critical": {}, "plausible": {"lo": "40", "hi": "150"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["mcv", "mean corpuscular volume", "mean corpuscular volume mcv", "mean cell volume"],
+      "insights": {"optimal": "Red cell size (MCV) is optimal.", "low": "Red cells are small (low MCV); often iron-related.", "high": "Red cells are large (high MCV); check B12/folate."}
+    },
+    {
+      "id": "rdw", "name": "RDW", "domain": "blood", "unit": "%",
+      "conversions": {"%": "1"},
+      "optimal": {"lo": "11.5", "hi": "13.5"}, "reference": {"lo": "11.5", "hi": "14.5"},
+      "critical": {}, "plausible": {"lo": "5", "hi": "40"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["rdw", "rdw cv", "red cell distribution width", "red cell distribution width rdw", "red cell distribution width cv", "rdw cv red cell distribution width"],
+      "insights": {"optimal": "RDW is optimal; red cells are uniform.", "low": "RDW is low.", "high": "RDW is elevated, associated with nutrient deficiencies and biological ageing."}
+    },
+    {
+      "id": "esr", "name": "ESR", "domain": "inflammation", "unit": "mm/h",
+      "conversions": {"mm/h": "1"},
+      "optimal": {"lo": "0", "hi": "10"}, "reference": {"male": {"lo": "0", "hi": "15"}, "female": {"lo": "0", "hi": "20"}},
+      "critical": {}, "plausible": {"lo": "0", "hi": "150"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["esr", "erythrocyte sedimentation rate", "esr westergren", "erythrocyte sedimentation rate esr"],
+      "insights": {"optimal": "ESR is low, suggesting little systemic inflammation.", "low": "ESR is low.", "high": "ESR is elevated, a non-specific marker of inflammation."}
+    },
+    {
+      "id": "hs_crp", "name": "hs-CRP", "domain": "inflammation", "unit": "mg/L",
+      "conversions": {"mg/L": "1", "mg/dL": "10"},
+      "optimal": {"lo": "0", "hi": "1.0"}, "reference": {"lo": "0", "hi": "3.0"},
+      "critical": {}, "plausible": {"lo": "0", "hi": "500"},
+      "validity_days": 365, "weight": 3, "diagnostic_only": false,
+      "aliases": ["hs crp", "high sensitivity crp", "high sensitivity c reactive protein", "c reactive protein high sensitivity", "hscrp", "crp high sensitive", "high sensitive c reactive protein"],
+      "insights": {"optimal": "hs-CRP is optimal (<1 mg/L), low cardiovascular inflammation.", "low": "hs-CRP is low.", "high": "hs-CRP is above optimal; chronic low-grade inflammation. Sleep, activity and diet help."}
+    },
+    {
+      "id": "homocysteine", "name": "Homocysteine", "domain": "inflammation", "unit": "umol/L",
+      "conversions": {"umol/L": "1"},
+      "optimal": {"lo": "4", "hi": "10"}, "reference": {"lo": "4", "hi": "15"},
+      "critical": {}, "plausible": {"lo": "1", "hi": "200"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["homocysteine", "serum homocysteine", "homocysteine serum", "total homocysteine"],
+      "insights": {"optimal": "Homocysteine is optimal.", "low": "Homocysteine is low.", "high": "Homocysteine is elevated; often linked to low B12/folate/B6."}
+    },
+    {
+      "id": "tsh", "name": "TSH", "domain": "thyroid", "unit": "u[IU]/mL",
+      "conversions": {"u[IU]/mL": "1", "m[IU]/L": "1"},
+      "optimal": {"lo": "0.8", "hi": "2.5"}, "reference": {"lo": "0.4", "hi": "4.5"},
+      "critical": {"hi": "50"}, "plausible": {"lo": "0.001", "hi": "200"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["tsh", "thyroid stimulating hormone", "tsh ultrasensitive", "thyroid stimulating hormone tsh", "thyroid stimulating hormone tsh ultrasensitive", "tsh ultra sensitive", "ultrasensitive tsh", "tsh 3rd generation", "thyroid stimulating hormone ultra sensitive"],
+      "insights": {"optimal": "TSH is optimal.", "low": "TSH is low; may indicate an overactive thyroid.", "high": "TSH is elevated; may indicate an underactive thyroid. Check free T4."}
+    },
+    {
+      "id": "free_t4", "name": "Free T4", "domain": "thyroid", "unit": "ng/dL",
+      "conversions": {"ng/dL": "1", "pmol/L": "0.0777"},
+      "optimal": {"lo": "1.0", "hi": "1.5"}, "reference": {"lo": "0.8", "hi": "1.8"},
+      "critical": {}, "plausible": {"lo": "0.05", "hi": "10"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["free t4", "ft4", "free thyroxine", "free thyroxine ft4", "thyroxine free"],
+      "insights": {"optimal": "Free T4 is optimal.", "low": "Free T4 is low.", "high": "Free T4 is high."}
+    },
+    {
+      "id": "t3_total", "name": "Total T3", "domain": "thyroid", "unit": "ng/dL",
+      "conversions": {"ng/dL": "1", "ng/mL": "100", "nmol/L": "65.1"},
+      "optimal": {"lo": "90", "hi": "170"}, "reference": {"lo": "60", "hi": "200"},
+      "critical": {}, "plausible": {"lo": "5", "hi": "1000"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": true,
+      "aliases": ["total t3", "t3 total", "t3", "tri iodothyronine total", "tri iodothyronine t3 total", "triiodothyronine total", "total triiodothyronine", "tri iodothyronine", "triiodothyronine t3"],
+      "insights": {"optimal": "Total T3 is within range.", "low": "Total T3 is low.", "high": "Total T3 is high."}
+    },
+    {
+      "id": "t4_total", "name": "Total T4", "domain": "thyroid", "unit": "ug/dL",
+      "conversions": {"ug/dL": "1", "nmol/L": "0.0777"},
+      "optimal": {"lo": "6", "hi": "11"}, "reference": {"lo": "4.5", "hi": "12.6"},
+      "critical": {}, "plausible": {"lo": "0.5", "hi": "40"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": true,
+      "aliases": ["total t4", "t4 total", "t4", "thyroxine total", "thyroxine t4 total", "total thyroxine", "thyroxine", "thyroxine t4"],
+      "insights": {"optimal": "Total T4 is within range.", "low": "Total T4 is low.", "high": "Total T4 is high."}
+    },
+    {
+      "id": "vitamin_d", "name": "Vitamin D (25-OH)", "domain": "micronutrients", "unit": "ng/mL",
+      "conversions": {"ng/mL": "1", "nmol/L": "0.4006"},
+      "optimal": {"lo": "40", "hi": "80"}, "reference": {"lo": "30", "hi": "100"},
+      "critical": {"hi": "150"}, "plausible": {"lo": "1", "hi": "300"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "labels": {"low": "Insufficient"},
+      "aliases": ["vitamin d", "vitamin d 25 oh", "25 oh vitamin d", "vitamin d total", "vitamin d total 25 hydroxy", "25 hydroxy vitamin d", "vitamin d 25 hydroxy", "25 hydroxyvitamin d", "vit d", "vitamin d3", "vitamin d 25 oh vitamin d", "25 oh vitamin d total"],
+      "insights": {"optimal": "Vitamin D is optimal.", "low": "Below 30 ng/mL optimal threshold. Discuss supplementation and sunlight; retest in 90 days.", "high": "Vitamin D is high; review supplement dose."}
+    },
+    {
+      "id": "vitamin_b12", "name": "Vitamin B12", "domain": "micronutrients", "unit": "pg/mL",
+      "conversions": {"pg/mL": "1", "pmol/L": "1.355"},
+      "optimal": {"lo": "500", "hi": "1000"}, "reference": {"lo": "211", "hi": "911"},
+      "critical": {}, "plausible": {"lo": "20", "hi": "5000"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "labels": {"low": "Insufficient"},
+      "aliases": ["vitamin b12", "vitamin b 12", "b12", "cyanocobalamin", "vitamin b12 cyanocobalamin", "vit b12", "cobalamin"],
+      "insights": {"optimal": "Vitamin B12 is optimal.", "low": "Vitamin B12 is below optimal; common with vegetarian diets. Consider supplementation.", "high": "Vitamin B12 is high; usually from supplements."}
+    },
+    {
+      "id": "ferritin", "name": "Ferritin", "domain": "micronutrients", "unit": "ng/mL",
+      "conversions": {"ng/mL": "1", "ug/L": "1"},
+      "optimal": {"male": {"lo": "50", "hi": "200"}, "female": {"lo": "40", "hi": "150"}},
+      "reference": {"male": {"lo": "30", "hi": "400"}, "female": {"lo": "15", "hi": "150"}},
+      "critical": {}, "plausible": {"lo": "1", "hi": "10000"},
+      "validity_days": 365, "weight": 2, "diagnostic_only": false,
+      "aliases": ["ferritin", "serum ferritin", "ferritin serum"],
+      "insights": {"optimal": "Iron stores (ferritin) are optimal.", "low": "Ferritin is low, indicating depleted iron stores.", "high": "Ferritin is high; can reflect inflammation or iron overload."}
+    },
+    {
+      "id": "iron", "name": "Serum Iron", "domain": "micronutrients", "unit": "ug/dL",
+      "conversions": {"ug/dL": "1", "umol/L": "5.585"},
+      "optimal": {"lo": "80", "hi": "160"}, "reference": {"lo": "60", "hi": "180"},
+      "critical": {}, "plausible": {"lo": "5", "hi": "1000"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["iron", "serum iron", "iron serum", "iron total"],
+      "insights": {"optimal": "Serum iron is optimal.", "low": "Serum iron is low.", "high": "Serum iron is high."}
+    },
+    {
+      "id": "folate", "name": "Folate", "domain": "micronutrients", "unit": "ng/mL",
+      "conversions": {"ng/mL": "1", "nmol/L": "0.4413"},
+      "optimal": {"lo": "10", "hi": "25"}, "reference": {"lo": "4.6", "hi": "25"},
+      "critical": {}, "plausible": {"lo": "0.5", "hi": "100"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["folate", "folic acid", "serum folate", "folate serum", "vitamin b9"],
+      "insights": {"optimal": "Folate is optimal.", "low": "Folate is low; leafy greens and legumes help.", "high": "Folate is high."}
+    },
+    {
+      "id": "calcium", "name": "Calcium", "domain": "electrolytes", "unit": "mg/dL",
+      "conversions": {"mg/dL": "1", "mmol/L": "4.008"},
+      "optimal": {"lo": "9.0", "hi": "10.0"}, "reference": {"lo": "8.6", "hi": "10.3"},
+      "critical": {"lo": "6.0", "hi": "13.0"}, "plausible": {"lo": "2", "hi": "20"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["calcium", "serum calcium", "calcium serum", "calcium total", "total calcium"],
+      "insights": {"optimal": "Calcium is optimal.", "low": "Calcium is low; check vitamin D and albumin.", "high": "Calcium is high; review supplements and parathyroid function."}
+    },
+    {
+      "id": "sodium", "name": "Sodium", "domain": "electrolytes", "unit": "mmol/L",
+      "conversions": {"mmol/L": "1", "meq/L": "1"},
+      "optimal": {"lo": "137", "hi": "143"}, "reference": {"lo": "135", "hi": "146"},
+      "critical": {"lo": "120", "hi": "160"}, "plausible": {"lo": "90", "hi": "200"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["sodium", "serum sodium", "sodium serum", "sodium na", "na"],
+      "insights": {"optimal": "Sodium is optimal.", "low": "Sodium is low.", "high": "Sodium is high; often dehydration."}
+    },
+    {
+      "id": "potassium", "name": "Potassium", "domain": "electrolytes", "unit": "mmol/L",
+      "conversions": {"mmol/L": "1", "meq/L": "1"},
+      "optimal": {"lo": "4.0", "hi": "4.8"}, "reference": {"lo": "3.5", "hi": "5.1"},
+      "critical": {"lo": "2.5", "hi": "6.5"}, "plausible": {"lo": "1", "hi": "12"},
+      "validity_days": 365, "weight": 1, "diagnostic_only": false,
+      "aliases": ["potassium", "serum potassium", "potassium serum", "potassium k", "k"],
+      "insights": {"optimal": "Potassium is optimal.", "low": "Potassium is low.", "high": "Potassium is high."}
+    }
+  ]
+}
