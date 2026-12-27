@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://theyouthcraft-app-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/healthz",
+      "destination": "https://theyouthcraft-app-api.onrender.com/healthz"
+    }
+  ]
+}
