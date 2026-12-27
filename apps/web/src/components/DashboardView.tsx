@@ -197,6 +197,26 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
               </strong>
             </div>
           </div>
+
+          <div className="mt-4 space-y-2">
+            <div className="h-2 rounded-full bg-yc-mint overflow-hidden">
+              <div
+                className="h-full rounded-full bg-brand-700 transition-all"
+                style={{ width: `${Math.max(0, Math.min(100, jc.progress_pct ?? (jc.claimed_days / 9125) * 100))}%` }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-yc-muted">
+              <span>
+                {jc.scorecard_message ??
+                  "Your Life-years start here. Finish your first action in Done & Dusted to see this number grow."}
+              </span>
+              <span className="tabular-nums shrink-0">
+                Claimed: <b className="text-yc-ink">{jc.done_count}</b> · Not relevant:{" "}
+                <b className="text-yc-ink">{jc.skipped_count}</b>
+                {jc.last_claimed_date ? ` · Last: ${jc.last_claimed_date}` : ""}
+              </span>
+            </div>
+          </div>
         </div>
       )}
 

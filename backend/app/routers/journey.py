@@ -21,8 +21,14 @@ router = APIRouter(prefix="/api/v1/journey", tags=["journey"])
 
 CATALOG_DIR = Path(__file__).resolve().parent.parent / "catalog"
 ADHERENCE_FACTOR = 0.50
+MAX_RECLAIMABLE_DAYS = 9125
 RATING_NAME = {"E": "Excellent", "G": "Good", "N": "Needs action", "L": "Logged"}
 RATING_IDX = {"Excellent": 0, "Good": 1, "Needs action": 2, "Logged": 3}
+
+
+def _is_positive(period: str, rating: str) -> bool:
+    """Matches original yc Mission_ph0.html: Good counts for D/W/M only."""
+    return rating == "Excellent" or (rating == "Good" and period in ("D", "W", "M"))
 
 
 @lru_cache(maxsize=1)
@@ -110,7 +116,7 @@ def _positive_progress(row: dict[str, Any], checkins_ratings: dict[str, str], to
         else:
             d = today
         r = checkins_ratings.get(_period_key(period, d))
-        if r in ("Excellent", "Good"):
+        if r and _is_positive(period, r):
             pos += 1
     return pos, int(rq)
 
@@ -132,6 +138,7 @@ def _build_scorecard(db: Session, user_id: str) -> dict[str, Any]:
     }
     potential_loss = 0.0
     reclaimable_total = 0.0
+    committed_reclaimable = 0.0
     answered_count = 0
     committed_count = 0
     for q in qs_data["qs"]:
@@ -139,17 +146,26 @@ def _build_scorecard(db: Session, user_id: str) -> dict[str, Any]:
         if ans and ans.option_index is not None and 0 <= ans.option_index < len(q["l"]):
             answered_count += 1
             potential_loss += float(q["l"][ans.option_index])
-            reclaimable_total += float(q["r"][ans.option_index]) * ADHERENCE_FACTOR
-        if ans and ans.committed:
+            rc = float(q["r"][ans.option_index]) * ADHERENCE_FACTOR
+            reclaimable_total += rc
+            if ans.committed and rc > 0:
+                committed_count += 1
+                committed_reclaimable += rc
+        elif ans and ans.committed:
             committed_count += 1
+
+    reclaimable_total = min(reclaimable_total, MAX_RECLAIMABLE_DAYS)
+    committed_reclaimable = min(committed_reclaimable, MAX_RECLAIMABLE_DAYS)
 
     states = {
         s.action_id: s
         for s in db.scalars(select(MissionState).where(MissionState.user_id == user_id)).all()
     }
-    claimed_days = sum(float(s.claimed_days) for s in states.values() if s.state == "claimed")
-    done_count = sum(1 for s in states.values() if s.state == "claimed")
+    claimed_rows = [s for s in states.values() if s.state == "claimed"]
+    claimed_days = min(sum(float(s.claimed_days) for s in claimed_rows), MAX_RECLAIMABLE_DAYS)
+    done_count = len(claimed_rows)
     skipped_count = sum(1 for s in states.values() if s.state == "skipped")
+    last_claimed_date = max((s.updated_at.date().isoformat() for s in claimed_rows), default=None)
 
     checkins = db.scalars(select(MissionCheckin).where(MissionCheckin.user_id == user_id)).all()
     total_checkins = len(checkins)
@@ -157,14 +173,25 @@ def _build_scorecard(db: Session, user_id: str) -> dict[str, Any]:
 
     committed_qids = {qid for qid, a in answers.items() if a.committed}
     scope_rows = [r for r in ms_data["rows"] if (not committed_qids or r["q"] in committed_qids)]
-    still_to_claim = 0.0
+    pend = 0.0
     for r in scope_rows:
         st = states.get(r["i"])
         if st and st.state in ("claimed", "skipped"):
             continue
-        still_to_claim += _claim_days(r, ms_data["qs"])
+        if r.get("w", 0):
+            pend += _claim_days(r, ms_data["qs"])
+    still_to_claim = max(0.0, min(pend, MAX_RECLAIMABLE_DAYS - claimed_days))
+    life_years_gained = claimed_days / 365.25
 
-    # If user hasn't answered Quick Screen yet, keep numbers honest (0 rather than guessed).
+    if done_count == 0:
+        msg = "Your Life-years start here. Finish your first action in Done & Dusted to see this number grow."
+    elif claimed_days < 100:
+        msg = "A great start. Every claimed action is a habit that has stuck."
+    elif life_years_gained < 1:
+        msg = "Building momentum. Keep going, one habit at a time."
+    else:
+        msg = "You have gained more than a Life-year in this model. That is a lot of habits that stuck."
+
     active_count = sum(1 for r in scope_rows if r["i"] not in states)
     return {
         "answered_questions": answered_count,
@@ -172,9 +199,15 @@ def _build_scorecard(db: Session, user_id: str) -> dict[str, Any]:
         "committed_questions": committed_count,
         "potential_loss_days": round(potential_loss, 1),
         "reclaimable_days": round(reclaimable_total, 1),
+        "reclaimable_years": round(reclaimable_total / 365.25, 2),
+        "committed_reclaimable_days": round(committed_reclaimable, 1),
         "still_to_claim_days": round(still_to_claim, 1),
         "claimed_days": round(claimed_days, 1),
-        "life_years_gained": round(claimed_days / 365.25, 3),
+        "cap_days": MAX_RECLAIMABLE_DAYS,
+        "progress_pct": round(min(100.0, (claimed_days / MAX_RECLAIMABLE_DAYS) * 100.0), 2),
+        "life_years_gained": round(life_years_gained, 2),
+        "last_claimed_date": last_claimed_date,
+        "scorecard_message": msg,
         "active_missions": active_count,
         "done_count": done_count,
         "skipped_count": skipped_count,

@@ -79,6 +79,33 @@ export function QuickScreenView({ onOpenMissions }: QuickScreenViewProps) {
         </div>
       </div>
 
+      {scorecard.reclaimable_days > 0 ? (
+        <div className="rounded-2xl bg-yc-mint border border-brand-200 px-5 py-3.5 text-sm text-yc-ink flex flex-col gap-1">
+          <p>
+            You can reclaim a total of{" "}
+            <b className="tabular-nums">
+              {Math.round(scorecard.reclaimable_days).toLocaleString("en-US")} Life-days (
+              {(scorecard.reclaimable_years ?? scorecard.reclaimable_days / 365.25).toFixed(2)} years)
+            </b>
+            , just by taking remedial action.
+          </p>
+          {scorecard.committed_questions > 0 && (
+            <p className="text-brand-800">
+              Yes, I am in <b>{scorecard.committed_questions}</b>{" "}
+              {scorecard.committed_questions === 1 ? "mission" : "missions"}, Committed to reclaim{" "}
+              <b className="tabular-nums">
+                {Math.round(scorecard.committed_reclaimable_days ?? 0).toLocaleString("en-US")}
+              </b>{" "}
+              Lifedays to be saved.
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="rounded-2xl bg-white border border-yc-line px-5 py-3 text-sm text-yc-muted">
+          Answer the questions below to see how many Life-days you can reclaim by taking remedial action.
+        </div>
+      )}
+
       {error && (
         <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
           {error}

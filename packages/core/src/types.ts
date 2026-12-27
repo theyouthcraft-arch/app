@@ -190,9 +190,15 @@ export interface JourneyScorecard {
   committed_questions: number;
   potential_loss_days: number;
   reclaimable_days: number;
+  reclaimable_years?: number;
+  committed_reclaimable_days?: number;
   still_to_claim_days: number;
   claimed_days: number;
+  cap_days?: number;
+  progress_pct?: number;
   life_years_gained: number;
+  last_claimed_date?: string | null;
+  scorecard_message?: string;
   active_missions: number;
   done_count: number;
   skipped_count: number;
