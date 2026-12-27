@@ -17,11 +17,48 @@ A unified health data platform featuring user accounts, encrypted Indian lab PDF
 
 ---
 
-## Prerequisites
+## Prerequisites & Installing Dependencies
 
-- **Python 3.12+** (already configured at `backend/.venv/`)
-- **Node.js 18+** and **npm**
-- **Lean 4 (`elan` / `lake`)** — installed at `~/.elan/bin` (optional to run the app; if the binary is absent, the backend falls back to `python-reference` and clearly labels the badge in the UI).
+### 1. Lean 4 (`elan` / `lake`)
+
+On a fresh machine, install Lean 4 using `elan` (the official Lean toolchain manager). It will automatically download `leanprover/lean4:v4.37.1` pinned in `core-lean/lean-toolchain`:
+
+```bash
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
+```
+
+**If you get `lean: command not found` or `lake: command not found`:**  
+`elan` installs into `~/.elan/bin` and only updates `~/.profile`, which non-login bash terminals may not load automatically. Add it to your shell and reload:
+
+```bash
+echo 'export PATH="$HOME/.elan/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+lean --version
+lake --version
+```
+
+> **Note:** Lean is optional for running the web app. If the compiled binary `core-lean/.lake/build/bin/youthcraft-core` is absent, the backend falls back to `python-reference` and labels the badge in the UI accordingly.
+
+### 2. Python 3.12+ (Backend)
+
+Install system `venv` support if needed (Debian/Ubuntu/Pop!_OS: `sudo apt install python3-venv`), then create the virtual environment and install dependencies:
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements-dev.txt
+cd ..
+```
+
+### 3. Node.js 18+ & npm (Frontend)
+
+Check `node --version` and `npm --version` (on Debian/Ubuntu/Pop!_OS you can install Node via `nvm` or `sudo apt install nodejs npm`), then install the monorepo workspace packages from the repository root:
+
+```bash
+npm install
+```
 
 ---
 
