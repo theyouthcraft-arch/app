@@ -11,6 +11,11 @@ import type {
   ScoreResponse,
   UploadReportResponse,
   User,
+  WearableCatalog,
+  WearableConnection,
+  WearableConnectionSettings,
+  WearableRecordInput,
+  WearableSyncResult,
 } from "./types";
 
 export class ApiError extends Error {
@@ -131,5 +136,25 @@ export function createYouthCraftClient(opts: ClientOptions) {
         { method: "POST", body: JSON.stringify({ state }) }
       ),
     journeyScorecard: () => req<JourneyScorecard>("/api/v1/journey/scorecard"),
+    wearableCatalog: () => req<WearableCatalog>("/api/v1/wearables/catalog"),
+    listConnections: () => req<WearableConnection[]>("/api/v1/connections"),
+    authorizeHealthConnect: (device_label: string) =>
+      req<WearableConnection>("/api/v1/connections/health_connect/authorize", {
+        method: "POST",
+        body: JSON.stringify({ device_label }),
+      }),
+    updateConnectionSettings: (connectionId: string, body: Partial<WearableConnectionSettings>) =>
+      req<WearableConnection>(`/api/v1/connections/${connectionId}/settings`, {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      }),
+    revokeConnection: (connectionId: string) =>
+      req<{ ok: boolean; id: string; status: string }>(`/api/v1/connections/${connectionId}`, {
+        method: "DELETE",
+      }),
+    syncWearables: (body: { connection_id: string; records: WearableRecordInput[]; cursors?: Record<string, string> }) =>
+      req<WearableSyncResult>("/api/v1/wearables/sync", { method: "POST", body: JSON.stringify(body) }),
+    listWearableObservations: (metric_id?: string) =>
+      req<Observation[]>(`/api/v1/wearables/observations${metric_id ? `?metric_id=${encodeURIComponent(metric_id)}` : ""}`),
   };
 }

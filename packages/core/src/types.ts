@@ -263,3 +263,62 @@ export interface MissionsResponse {
   items: MissionItem[];
   scorecard: JourneyScorecard;
 }
+
+export interface WearableMetricGroup {
+  id: string;
+  name: string;
+  default_enabled: boolean;
+}
+
+export interface WearableMetricSpec {
+  id: string;
+  name: string;
+  group: string;
+  unit: string;
+  hc_record: string;
+  mission_action: string | null;
+  tier: number;
+}
+
+export interface WearableCatalog {
+  version: string;
+  groups: WearableMetricGroup[];
+  metrics: WearableMetricSpec[];
+}
+
+export interface WearableConnectionSettings {
+  enabled_groups: Record<string, boolean>;
+  auto_fill_missions: boolean;
+}
+
+export interface WearableConnection {
+  id: string;
+  provider: string;
+  device_label: string;
+  status: "active" | "revoked";
+  settings: WearableConnectionSettings;
+  last_synced_at: string | null;
+  last_record_count: number;
+  cursors: Record<string, string>;
+}
+
+export interface WearableRecordInput {
+  metric_id: string;
+  value: string;
+  unit: string;
+  source_name: string;
+  effective_start_datetime: string;
+  effective_end_datetime?: string | null;
+  timezone?: string;
+  raw_ref?: string;
+  deleted?: boolean;
+}
+
+export interface WearableSyncResult {
+  ok: boolean;
+  inserted: number;
+  deduped: number;
+  skipped_disabled: number;
+  mission_updates: number;
+  last_synced_at: string;
+}
